@@ -9,7 +9,7 @@
     />
 
     <title>My Space</title>
-    <link rel="stylesheet" href="./stylenoai.css?v=103" />
+    <link rel="stylesheet" href="./stylenoai.css?v=104" />
   </head>
 
   <body class="on-home">
@@ -66,7 +66,7 @@
     <!-- Floating Bottom Orbital Dock -->
     <header class="top-navbar">
       <nav aria-label="Main navigation">
-        <!-- 3. Photography -->
+        <!-- 1. Photography -->
         <a
           href="#photography-tab"
           class="nav-tab"
@@ -74,10 +74,7 @@
           data-label="photography"
           aria-label="photography"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-            <circle cx="12" cy="13" r="4" />
-          </svg>
+          <span class="star-node planet-node-photo" aria-hidden="true"></span>
         </a>
 
         <!-- 2. Projects -->
@@ -88,27 +85,21 @@
           data-label="projects"
           aria-label="projects"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6" />
-            <polyline points="8 6 2 12 8 18" />
-          </svg>
+          <span class="star-node planet-node-projects" aria-hidden="true"></span>
         </a>
 
-        <!-- 3. About Me -->
+        <!-- 3. About Me (Sun) -->
         <a
           href="#about-tab"
-          class="nav-tab active"
+          class="nav-tab nav-tab-sun active"
           data-target="about-tab"
           data-label="about me"
           aria-label="about me"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
-          </svg>
+          <span class="star-node planet-node-sun" aria-hidden="true"></span>
         </a>
 
-        <!-- 4. Art -->
+        <!-- 4. Sketch -->
         <a
           href="#art-tab"
           class="nav-tab"
@@ -116,13 +107,11 @@
           data-label="sketch"
           aria-label="sketch"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
-          </svg>
+          <span class="star-node planet-node-sketch" aria-hidden="true">
+            <span class="node-ring ring-back"></span>
+            <span class="planet-sphere"></span>
+            <span class="node-ring ring-front"></span>
+          </span>
         </a>
 
         <!-- 5. Star Canvas -->
@@ -133,14 +122,7 @@
           data-label="canvas"
           aria-label="canvas"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="5" cy="6" r="2" />
-            <circle cx="19" cy="5" r="2" />
-            <circle cx="12" cy="18" r="2" />
-            <line x1="6.8" y1="5.8" x2="17" y2="5.2" />
-            <line x1="6" y1="7.8" x2="11" y2="16.2" />
-            <line x1="18" y1="6.8" x2="13" y2="16.2" />
-          </svg>
+          <span class="star-node planet-node-canvas" aria-hidden="true"></span>
         </a>
       </nav>
     </header>

@@ -6,16 +6,20 @@ A personal website to showcase my projects, interests, and the random things I'm
 
 ## Highlights
 
-- **About Me:** A little introduction to who I am and what drives my curiosity.
-- **Interests:** A collection of things I'm into, from coding and robotics to art and the cosmos.
+- **About Me & Interests:** A little introduction to who I am, what drives my curiosity, and the things I'm into, from coding and electronics to photography, sketching, and the cosmos (plus a contact box at the bottom to send me a message).
+- **Space Dashboard:** Orbiting planets and constellation shortcuts in the center, flanked on desktop by an observatory radar that launches shooting stars, an ambient space synth (`nebula`, `solar wind`, and `pulsar`), a telescope cycling through real Hubble and Event Horizon Telescope photos, and a terminal sharing space facts I like.
 - **Projects:** Things I've built, experimented with, or learned along the way.
-- **Photography:** Photos I've taken.
+- **Photography:** A moving gallery of photos I've taken, with a full-screen lightbox when you click any shot.
+- **Canvas:** An interactive constellation mode where you can connect the stars into your own patterns, undo/clear them, or save your design as an image.
+- **Sketches:** A corner for my art (coming soon!).
 
 ## Tech Stack
 
 - HTML
 - CSS
 - JavaScript
+- HTML5 Canvas 
+- Web Audio API
 - `localStorage`
 
 <p align="center">
@@ -26,4 +30,4 @@ A personal website to showcase my projects, interests, and the random things I'm
 
 I've been wanting to build a personal website for quite a while, and finally got around to it when I came across Hackclub Stardance. I decided to build it around my fascination with space. I had a lot of fun putting it together and experimenting with css animations, canvas, and different visual effects. Honestly, I don't think this project will ever really be <em>finished</em> as I'll probably keep adding to it as I build more things and explore new interests. A big thank you to the stardance team for the domain grant that made this possible! :]
 
-<sub>AI assistance was used to explore the background star effects, the connection and formation of constellations, to write the code connecting Discord to JavaScript for receiving messages without a complicated backend, and to understand CSS media queries.</sub>
+<sub>AI assistance was used to build the background star effects, 3D planet orbits, constellation canvas, interactive observatory, the Discord webhook contact form, and responsive CSS layout.</sub>

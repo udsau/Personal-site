@@ -112,7 +112,6 @@ if (canvas && ctx) {
       userLines = [];
       defaultLines = [];
       localStorage.removeItem("userConstellationLines");
-      localStorage.setItem("clearedDefaults", "true");
       selectedStar = null;
     });
   }
@@ -179,48 +178,6 @@ if (canvas && ctx) {
     });
   }
 
-  function initDefaultPattern() {
-    defaultLines = [];
-
-    const hasCleared = localStorage.getItem("clearedDefaults") === "true";
-
-    if (hasCleared && userLines.length > 0) {
-      return;
-    }
-
-    if (hasCleared && userLines.length === 0) {
-      localStorage.removeItem("clearedDefaults");
-    }
-
-    seed = 555;
-    const numClusters = Math.max(5, Math.floor((width * height) / 200000));
-
-    for (let i = 0; i < numClusters; i++) {
-      let validStars = stars.filter((s) => s.y < height * 0.8);
-      if (validStars.length === 0) validStars = stars;
-
-      let startStar =
-        validStars[Math.floor(predictableRandom() * validStars.length)];
-
-      let nearby = stars
-        .filter((s) => s.id !== startStar.id)
-        .map((s) => ({
-          id: s.id,
-          dist: Math.hypot(s.x - startStar.x, s.y - startStar.y),
-        }))
-        .sort((a, b) => a.dist - b.dist)
-        .slice(0, Math.floor(predictableRandom() * 2) + 2);
-
-      for (let j = 0; j < nearby.length; j++) {
-        defaultLines.push({ s1: startStar.id, s2: nearby[j].id });
-
-        if (j > 0 && predictableRandom() > 0.6) {
-          defaultLines.push({ s1: nearby[j - 1].id, s2: nearby[j].id });
-        }
-      }
-    }
-  }
-
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
@@ -231,7 +188,7 @@ if (canvas && ctx) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     createStars();
-    initDefaultPattern();
+    defaultLines = [];
     drawStars(0);
   }
 
