@@ -9,430 +9,1981 @@
     />
 
     <title>My Space</title>
-    <link rel="stylesheet" href="./stylenoai.css?v=78" />
+    <link rel="stylesheet" href="./stylenoai.css?v=103" />
   </head>
 
-  <body>
+  <body class="on-home">
     <div id="loading-screen">
-    <div class="loader-circle-wrap">
+      <div class="loader-circle-wrap">
         <div class="loader-ring"></div>
         <p id="loading-percentage">0%</p>
+      </div>
+      <p class="loader-text">Travelling to Space....</p>
     </div>
-    <p class="loader-text">Travelling to Space....</p>
-</div>
+
     <div class="cursor-circle"></div>
     <canvas id="starfield" aria-hidden="true"></canvas>
+    <div id="rocket-transit" aria-hidden="true">
+      <svg class="rocket-ship" viewBox="0 0 54 82" fill="none">
+        <defs>
+          <linearGradient id="rocketHullGrad" x1="16" y1="6" x2="38" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f8fafc" />
+            <stop offset="48%" stop-color="#cbd5e1" />
+            <stop offset="100%" stop-color="#64748b" />
+          </linearGradient>
+          <linearGradient id="rocketNoseGrad" x1="18" y1="6" x2="36" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fb7185" />
+            <stop offset="55%" stop-color="#ef4444" />
+            <stop offset="100%" stop-color="#991b1b" />
+          </linearGradient>
+          <linearGradient id="rocketFlameGrad" x1="27" y1="58" x2="27" y2="82" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fef3c7" />
+            <stop offset="45%" stop-color="#f97316" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- Outer thruster plume -->
+        <path class="rocket-flame" d="M21 58 C21 67 24 76 27 82 C30 76 33 67 33 58 Z" fill="url(#rocketFlameGrad)" />
+        <!-- Inner Mach core -->
+        <path class="rocket-flame-core" d="M24 58 C24 64 25.5 69 27 73 C28.5 69 30 64 30 58 Z" fill="#fffbeb" />
+        <!-- Swept booster fins -->
+        <path d="M18 40 L9 54 L18 52 Z" fill="#ef4444" stroke="#fca5a5" stroke-width="0.9" />
+        <path d="M36 40 L45 54 L36 52 Z" fill="#b91c1c" stroke="#fca5a5" stroke-width="0.9" />
+        <!-- Engine bell -->
+        <path d="M22 54 L32 54 L34 59 L20 59 Z" fill="#334155" stroke="#94a3b8" stroke-width="0.8" />
+        <!-- Main fuselage -->
+        <path d="M27 6 C35 16 37 32 36 54 L18 54 C17 32 19 16 27 6 Z" fill="url(#rocketHullGrad)" stroke="#fca5a5" stroke-width="1" />
+        <!-- Nose cone -->
+        <path d="M27 6 C31.5 11.5 34 18 35.2 24 L18.8 24 C20 18 22.5 11.5 27 6 Z" fill="url(#rocketNoseGrad)" />
+        <!-- Seam & cockpit viewport -->
+        <line x1="18.8" y1="24" x2="35.2" y2="24" stroke="#fecaca" stroke-width="0.9" stroke-opacity="0.7" />
+        <circle cx="27" cy="34" r="4.6" fill="#180c14" stroke="#f87171" stroke-width="1.3" />
+        <circle cx="27" cy="34" r="3" fill="#dc2626" />
+        <circle cx="25.7" cy="32.7" r="1.1" fill="#fecaca" />
+      </svg>
+    </div>
 
-    <!-- Constellation Editor Controls -->
-  <div class="constellation-controls">
-    <button id="toggle-edit-btn" class="terminal-btn">Edit Constellation: OFF</button>
-    <button id="clear-canvas-btn" class="terminal-btn">Clear</button>
-  </div>
-
-    <header class="hero">
-      <h1 class="typewriter">Hey, I'm Udita :)</h1>
-
-      <!-- Navigation Panel -->
-  </div>
+    <!-- Floating Bottom Orbital Dock -->
+    <header class="top-navbar">
       <nav aria-label="Main navigation">
-        <a href="#projects">projects</a>
-        <a href="#photography">photography</a>
-        <a href="#contact">connect</a>
+        <!-- 3. Photography -->
+        <a
+          href="#photography-tab"
+          class="nav-tab"
+          data-target="photography-tab"
+          data-label="photography"
+          aria-label="photography"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+        </a>
+
+        <!-- 2. Projects -->
+        <a
+          href="#projects-tab"
+          class="nav-tab"
+          data-target="projects-tab"
+          data-label="projects"
+          aria-label="projects"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+        </a>
+
+        <!-- 3. About Me -->
+        <a
+          href="#about-tab"
+          class="nav-tab active"
+          data-target="about-tab"
+          data-label="about me"
+          aria-label="about me"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </a>
+
+        <!-- 4. Art -->
+        <a
+          href="#art-tab"
+          class="nav-tab"
+          data-target="art-tab"
+          data-label="sketch"
+          aria-label="sketch"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+          </svg>
+        </a>
+
+        <!-- 5. Star Canvas -->
+        <a
+          href="#canvas-tab"
+          class="nav-tab"
+          data-target="canvas-tab"
+          data-label="canvas"
+          aria-label="canvas"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5" cy="6" r="2" />
+            <circle cx="19" cy="5" r="2" />
+            <circle cx="12" cy="18" r="2" />
+            <line x1="6.8" y1="5.8" x2="17" y2="5.2" />
+            <line x1="6" y1="7.8" x2="11" y2="16.2" />
+            <line x1="18" y1="6.8" x2="13" y2="16.2" />
+          </svg>
+        </a>
       </nav>
-      <p class="scroll-text">(scroll to explore)</p>
     </header>
 
-    <main class="content">
-      <section id="about">
-        <h2>A little about me</h2>
+    <main id="main-content" class="content">
+      <!-- =========================================
+           1. ABOUT ME SECTION (Hero Front Page + About + Connect)
+           ========================================= -->
+      <div id="about-tab" class="tab-section active">
+        <div id="hero" class="hero">
+          <!-- Interactive 3D Orbital Rings & Distinct Orbiting Planets -->
+          <div class="hero-orbit-system" aria-hidden="true">
+            <div class="orbit-ring orbit-ring-1">
+              <div class="orbit-spinner">
+                <div class="orbit-anchor">
+                  <div class="planet-unspin">
+                    <div class="planet-untilt">
+                      <button type="button" class="orbit-planet planet-mars" aria-label="Mars" tabindex="-1">
+                        <span class="planet-label">stay curious</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-        <p>
-          Remember how as kids, we would question just about everything? For me,
-          I guess I never really grew out of that phase (perhaps a good thing).
-          I'm driven by curiosity and the belief that there's always more to
-          learn, so I want to keep exploring new things simply for the fun of
-          it. I don't like limiting myself to a single thing, and right now I'm
-          exploring both hardware and software. I want to bring the two together
-          and build things that go beyond the screen. (btw i love iron man)
-        </p>
-      </section>
+            <div class="orbit-ring orbit-ring-2">
+              <div class="orbit-spinner">
+                <div class="orbit-anchor">
+                  <div class="planet-unspin">
+                    <div class="planet-untilt">
+                      <button type="button" class="orbit-planet planet-moon" aria-label="Luna moon" tabindex="-1">
+                        <span class="planet-label">how to not procastinate</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-      <section id="interests">
-        <h2>Things I'm interested in</h2>
+            <div class="orbit-ring orbit-ring-3">
+              <div class="orbit-spinner">
+                <div class="orbit-anchor">
+                  <div class="planet-unspin">
+                    <div class="planet-untilt">
+                      <button type="button" class="orbit-planet planet-aurora" aria-label="Aurora planet" tabindex="-1">
+                        <span class="planet-label">please bring back ironman</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-        <p>
-         If I had to choose a motto in life, it'd probably be <span class="motto"><em>"do it all"</em></span>.
-         I'm into a little bit of everything, from coding and electronics to photography, sketching, chess, and working out.
-         Beyond that, I'm fascinated by the philosophy of spacetime, I enjoy solving puzzles, writing poems
-         and pretty much anything that lets me learn something new! When it comes to movies, I'm particularly drawn to psychological thrillers, 
-         horror, and sci-fi. My taste is all over the place as for music, but lyrics are usually what make a song stick with me. :]
-        </p>
-      </section>
+            <div class="orbit-ring orbit-ring-4">
+              <div class="orbit-spinner">
+                <div class="orbit-anchor">
+                  <div class="planet-unspin">
+                    <div class="planet-untilt">
+                      <button type="button" class="orbit-planet planet-coral" aria-label="Coral exoplanet" tabindex="-1">
+                        <span class="planet-label">life is too short to keep your personality on mute</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
+          <div id="planet-tooltip" class="planet-tooltip" aria-hidden="true"></div>
 
-      <!-- Start of Projects section -->
-      <section id="projects">
-        <h2>Things I've Made</h2>
-        <p>
-          Here's a collection of things I've worked on (or at least tried to
-          lol)
-        </p>
-        <div class="projects-grid">
-          <article class="project-card project-success">
-            <p class="status project-type">
-              <span class="status-dot" aria-hidden="true"></span>
-              Web App
-            </p>
-            <h3>1. Habit Tracker</h3>
+          <!-- Center Greeting & Constellation Shortcuts -->
+          <div class="hero-core">
+            <h1 class="hero-title" aria-label="Hey, I'm Udita :)">Hey, I'm Udita :)</h1>
+            <div class="hero-constellation" aria-label="Explore sections">
+              <svg
+                class="constellation-web"
+                viewBox="0 0 460 52"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <line x1="58" y1="33" x2="173" y2="23" data-nodes="0,1" />
+                <line x1="173" y1="23" x2="288" y2="41" data-nodes="1,2" />
+                <line x1="288" y1="41" x2="402" y2="29" data-nodes="2,3" />
+              </svg>
 
-            <p>
-              I wanted a website where I could track my habits and get a weekly
-              breakdown of how consistently I'd been following them. The habit
-              trackers I found were either paid or had kinda complicated
-              interfaces, so I figured I'd just build one for myself.
-            </p>
-            <a
-              href="https://github.com/udsau/Habit-tracker"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View on GitHub ↗
-            </a>
-          </article>
+              <button
+                type="button"
+                class="constellation-node node-1"
+                data-go="photography-tab"
+                data-node-index="0"
+              >
+                <span class="star-node planet-node-photo"></span>
+                <span class="node-label">photography</span>
+              </button>
 
-          <article class="project-card project-success">
-            <p class="status project-type">
-              <span class="status-dot" aria-hidden="true"></span>
-              Web App
-            </p>
-            <h3>2. Study Planner</h3>
+              <button
+                type="button"
+                class="constellation-node node-2"
+                data-go="projects-tab"
+                data-node-index="1"
+              >
+                <span class="star-node planet-node-projects"></span>
+                <span class="node-label">projects</span>
+              </button>
 
-            <p>
-              Pretty much what the name suggests. You can write down your study
-              goals, mark them as completed, and use the built in timer to track
-              your study sessions. Both the timer and tasks are on one page, so
-              there's no need to keep switching between tabs.
-            </p>
-            <a
-              href="https://github.com/udsau/Study-Planner"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View on GitHub ↗
-            </a>
-          </article>
+              <button
+                type="button"
+                class="constellation-node node-3"
+                data-go="art-tab"
+                data-node-index="2"
+              >
+                <span class="star-node planet-node-sketch">
+                  <span class="node-ring ring-back"></span>
+                  <span class="planet-sphere"></span>
+                  <span class="node-ring ring-front"></span>
+                </span>
+                <span class="node-label">sketch</span>
+              </button>
 
-          <article class="project-card project-success">
-            <p class="status project-type">
-              <span class="status-dot" aria-hidden="true"></span>
-              Hardware
-            </p>
-            <h3>3. Bluetooth Controlled Car</h3>
+              <button
+                type="button"
+                class="constellation-node node-4"
+                data-go="canvas-tab"
+                data-node-index="3"
+              >
+                <span class="star-node planet-node-canvas"></span>
+                <span class="node-label">canvas</span>
+              </button>
+            </div>
+          </div>
 
-            <p>
-              A little car controlled over Bluetooth. Not much to explain here.
-              It does what it says on the tin. 
-            </p>
-            <a
-              href="https://github.com/udsau/Bluetooth-Controlled-Car"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View on GitHub ↗
-            </a>
-          </article>
+          <!-- Wide-Screen Left-Side Space Devices (Observatory & Space Audio) -->
+          <aside class="hero-flank hero-flank-left" aria-label="Observatory and space audio devices">
+            <section class="device-card" aria-label="Observatory radar device">
+              <div class="device-header">
+                <span class="device-title-group">
+                  <span class="flank-dot" aria-hidden="true"></span>
+                  <span>observatory</span>
+                </span>
+              </div>
 
-          <article class="project-card project-unsuccessful">
-            <p class="status unsuccessful project-type">
-              <span class="status-dot" aria-hidden="true"></span>
-              Web App
-            </p>
-            <h3>4. Itinera</h3>
+              <button
+                type="button"
+                id="radar-trigger"
+                class="radar-btn"
+                aria-label="Ping radar to launch shooting stars"
+                title="Click radar to launch shooting stars"
+              >
+                <span class="radar-ring"></span>
+                <span class="radar-ring inner"></span>
+                <span class="radar-sweep"></span>
+                <span class="radar-blip blip-1"></span>
+                <span class="radar-blip blip-2"></span>
+                <span class="radar-blip blip-3"></span>
+              </button>
 
-            <p>
-              I wanted to build an LLM powered travel planner for a hackathon
-              with a team. Let's just say it didn't quite work out as planned.
-              We underestimated the complexity of the project and got a little
-              too ambitious with the backend. (A messy learning experience to
-              put it mildly)
-            </p>
-            <a
-              href="https://github.com/udsau/Itinera"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View on GitHub ↗
-            </a>
-          </article>
+              <div class="telemetry-readout" aria-live="polite">
+                <span id="telemetry-target" class="telemetry-target">earth orbit</span>
+                <span id="telemetry-detail" class="telemetry-detail">click radar or hover planet</span>
+              </div>
+            </section>
 
-          <article class="project-card project-success">
-            <p class="status project-type">
-              <span class="status-dot" aria-hidden="true"></span>
-              Portfolio
-            </p>
-            <h3>5. Personal Website (This)</h3>
+            <section id="audio-device" class="device-card audio-device" aria-label="Space audio dial">
+              <div class="device-header">
+                <span class="device-title-group">
+                  <span class="flank-dot dot-audio" aria-hidden="true"></span>
+                  <span>if we could hear space </span>
+                </span>
+              </div>
 
-            <p>
-              An excuse to build something for myself and have fun with it. :p
-            </p>
-            <a
-              href="https://github.com/udsau/Personal-site"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View on GitHub ↗
-            </a>
-          </article>
+              <button
+                type="button"
+                id="audio-dial"
+                class="audio-dial"
+                aria-label="Play or pause ambient space audio"
+                aria-pressed="false"
+                title="Click to play / pause space audio"
+              >
+                <canvas id="audio-visualizer" width="186" height="186" aria-hidden="true"></canvas>
+                <span class="audio-center-icon" aria-hidden="true">
+                  <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="7,5 19,12 7,19" />
+                  </svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="5" width="4" height="14" rx="1" />
+                    <rect x="14" y="5" width="4" height="14" rx="1" />
+                  </svg>
+                </span>
+              </button>
 
-          <article class="project-card project-unsuccessful">
-            <p class="status unsuccessful project-type">
-              <span class="status-dot" aria-hidden="true"></span>
-              Web App
-            </p>
-            <h3>6. Medic.in</h3>
-            <p>
-              Built this during a hackathon with my team. I worked on the maps
-              section using openstreetmap (osm), which was my first time working
-              with an api. We got selected for the first round by presenting our
-              prototype, but eventually dropped the project. Still, a fun
-              learning experience.
-            </p>
-            <a
-              href="https://github.com/empirea9/Health-test"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View on GitHub ↗
-            </a>
-          </article>
+              <div class="audio-presets" role="group" aria-label="Soundscape presets">
+                <button type="button" class="audio-preset-btn is-active" data-preset="nebula">
+                  nebula
+                </button>
+                <button type="button" class="audio-preset-btn" data-preset="wind">
+                  solar wind
+                </button>
+                <button type="button" class="audio-preset-btn" data-preset="pulsar">
+                  pulsar
+                </button>
+              </div>
+
+              <label class="audio-volume-wrap" for="audio-volume">
+                <span>vol</span>
+                <input
+                  type="range"
+                  id="audio-volume"
+                  class="audio-slider"
+                  min="0"
+                  max="100"
+                  value="45"
+                  aria-label="Space audio volume"
+                />
+              </label>
+            </section>
+          </aside>
+
+          <!-- Wide-Screen Right-Side Telescope & Space Facts Terminal -->
+          <aside class="hero-flank hero-flank-right" aria-label="Deep-space telescope and space facts terminal">
+            <section class="device-card telescope-device" aria-label="Deep-space telescope device">
+              <div class="device-header">
+                <span class="device-title-group">
+                  <span class="flank-dot dot-scope" aria-hidden="true"></span>
+                  <span>telescope</span>
+                </span>
+              </div>
+
+              <div class="telescope-row">
+                <button
+                  type="button"
+                  id="telescope-prev"
+                  class="scope-arrow-btn"
+                  aria-label="Previous space photograph"
+                  title="Previous photo"
+                >
+                  &#8249;
+                </button>
+
+                <button
+                  type="button"
+                  id="telescope-eyepiece"
+                  class="telescope-eyepiece"
+                  aria-label="Click lens to open full space photograph"
+                  title="Click lens to view full picture"
+                >
+                  <img
+                    class="eyepiece-photo is-active"
+                    data-target-idx="0"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg?width=1000"
+                    alt="M42 Orion Nebula captured by Hubble Space Telescope"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <img
+                    class="eyepiece-photo"
+                    data-target-idx="1"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg?width=1000"
+                    alt="Pillars of Creation in the Eagle Nebula captured by Hubble"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <img
+                    class="eyepiece-photo"
+                    data-target-idx="2"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/NGC7293_(2004).jpg?width=1000"
+                    alt="Helix Nebula NGC 7293 captured by Hubble Space Telescope"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <img
+                    class="eyepiece-photo"
+                    data-target-idx="3"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Black_hole_-_Messier_87_crop_max_res.jpg?width=1000"
+                    alt="Supermassive black hole M87* captured by the Event Horizon Telescope"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <img
+                    class="eyepiece-photo"
+                    data-target-idx="4"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Crab_Nebula.jpg?width=1000"
+                    alt="M1 Crab Nebula supernova remnant captured by Hubble"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <span class="eyepiece-vignette"></span>
+                  <span id="eyepiece-bezel" class="eyepiece-bezel"></span>
+                  <span class="eyepiece-reticle"></span>
+                  <span class="eyepiece-glint"></span>
+                </button>
+
+                <button
+                  type="button"
+                  id="telescope-next"
+                  class="scope-arrow-btn"
+                  aria-label="Next space photograph"
+                  title="Next photo"
+                >
+                  &#8250;
+                </button>
+              </div>
+
+              <div class="telemetry-readout" aria-live="polite">
+                <span id="telescope-target" class="telemetry-target">Orion Nebula M42</span>
+                <span id="telescope-detail" class="telemetry-detail">Hubble | 1,344 ly</span>
+              </div>
+            </section>
+
+            <section id="cyber-facts-device" class="device-card cyber-device" aria-label="Space facts terminal">
+              <div class="device-header">
+                <span class="device-title-group">
+                  <span class="flank-dot dot-cyber" aria-hidden="true"></span>
+                  <span>space intel i like</span>
+                </span>
+              </div>
+
+              <div class="cyber-terminal" id="cyber-terminal">
+                <div class="cyber-topbar">
+                  <span class="cyber-prompt">&gt; LOG: COSMOS</span>
+                </div>
+
+                <div class="cyber-screen" aria-live="polite">
+                  <span id="cyber-status" class="cyber-status">[DECRYPTED]</span>
+                  <p class="cyber-fact-line">
+                    <span id="cyber-fact-text" class="cyber-fact-text"></span><span class="cyber-cursor" aria-hidden="true">_</span>
+                  </p>
+                </div>
+
+                <div class="cyber-controls">
+                  <button type="button" id="cyber-prev" class="cyber-btn" aria-label="Previous space fact">
+                    &lt;
+                  </button>
+                  <button type="button" id="cyber-next" class="cyber-btn cyber-btn-primary" aria-label="Decrypt next space fact">
+                    &gt;
+                  </button>
+                </div>
+              </div>
+            </section>
+          </aside>
         </div>
-      </section>
-      <!-- End of Projects section -->
 
-      <!-- Start of Photography section -->
-      <section id="photography">
-        <h2>Through my lens</h2>
+        <section id="about">
+          <h2>A little about me</h2>
 
-        <div class="photography-grid">
-          <figure class="photo-frame">
-            <img
-              src="images/photography/birds.jpg"
-              alt="Fleeting departures"
-            />
-            <figcaption>Fleeting departures</figcaption>
-          </figure>
+          <p>
+            Remember how as kids, we would question just about everything? For me,
+            I guess I never really grew out of that phase (perhaps a good thing).
+            I'm driven by curiosity and the belief that there's always more to
+            learn, so I want to keep exploring new things simply for the fun of
+            it. I don't like limiting myself to a single thing, and right now I'm
+            exploring both hardware and software. I want to bring the two together
+            and build things that go beyond the screen.
+          </p>
+        </section>
 
-          <figure class="photo-frame">
-            <img
-              src="images/photography/busyroadedit.jpg"
-              alt="Blur of neon pulses through the city"
-            />
-            <figcaption>Blur of neon pulses through the city</figcaption>
-          </figure>
+        <section id="interests">
+          <h2>Things I'm interested in</h2>
 
-          <figure class="photo-frame">
-            <img
-              src="images/photography/monument.jpg"
-              alt="Weathering Stone"
-            />
-            <figcaption>Weathering Stone</figcaption>
-          </figure>
+          <p>
+            If I had to choose a motto in life, it'd probably be
+            <span class="motto"><em>"do it all"</em></span>.
+            I'm into a little bit of everything, from coding and electronics to
+            photography, sketching, chess, and working out. Beyond that, I'm
+            fascinated by the philosophy of spacetime, I enjoy solving puzzles,
+            writing poems and pretty much anything that lets me learn something
+            new! When it comes to movies, I'm particularly drawn to psychological
+            thrillers, horror, and sci-fi. My taste is all over the place as for
+            music, but lyrics are usually what make a song stick with me. :]
+          </p>
+        </section>
 
-          <figure class="photo-frame">
-            <img
-              src="images/photography/streetlight.jpg"
-              alt="Solitary"
-            />
-            <figcaption>Solitary</figcaption>
-          </figure>
+        <!-- Contact Links -->
+        <section id="contact">
+          <h2>Contact me elsewhere</h2>
+          <div class="links-inline">
+            <a
+              href="https://github.com/udsau"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+            ·
+            <a
+              href="https://www.linkedin.com/in/udsau/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+            ·
+            <a
+              href="https://www.instagram.com/udsau_/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Instagram</a
+            >
+          </div>
 
-          <figure class="photo-frame">
-            <img
-              src="images/photography/catnew.jpeg"
-              alt="An orange car"
-            />
-            <figcaption>An orange car</figcaption>
-          </figure>
+          <!-- Chatbox to send messages -->
+          <div class="message-box-dark">
+            <form id="transmission-form" class="contact-form-dark">
+              <textarea
+                id="sender-message"
+                rows="3"
+                required
+                placeholder="Send me a Transmission!"
+              ></textarea>
 
-          <figure class="photo-frame">
-            <img
-              src="images/photography/f1.jpg"
-              alt="Red Bull Racing RB14 showcar"
-            />
-            <figcaption>Red Bull Racing RB14 showcar</figcaption>
-          </figure>
+              <!-- SPAM TRAP -->
+              <input
+                type="text"
+                id="bot-field"
+                style="display: none;"
+                autocomplete="off"
+              />
+              <div class="form-bottom-row">
+                <input type="text" id="sender-name" placeholder="Name/Contact Details" />
+                <button type="submit" id="submit-btn">Send</button>
+              </div>
+            </form>
+          </div>
+        </section>
 
-          <figure class="photo-frame">
-            <img
-              src="images/photography/prettysky.jpg"
-              alt="Crimson Horizon"
-            />
-            <figcaption>Crimson Horizon</figcaption>
-          </figure>
-
-          <figure class="photo-frame">
-            <img
-              src="images/photography/momchild.jpg"
-              alt="A Shared Glimpse"
-            />
-            <figcaption>A Shared Glimpse</figcaption>
-          </figure>
-          <figure class="photo-frame">
-            <img
-              src="images/photography/tajmahal.jpeg"
-              alt="Taj Mahal"
-            />
-            <figcaption>Love set in stone</figcaption>
-          </figure>
-
-          <figure class="photo-frame">
-            <img
-              src="images/photography/qutub.jpeg"
-              alt="Qutub Minar"
-            />
-            <figcaption>Standing Guard</figcaption>
-          </figure>
-        </div>
-      </section>
-      <!-- End of Photography section -->
-
-      <!-- Contact Links -->
-      <section id="contact">
-  <h2>Contact me elsewhere</h2>
-  <div class="links-inline">
-    <a href="https://github.com/udsau" target="_blank" rel="noopener noreferrer">GitHub</a> ·
-    <a href="https://www.linkedin.com/in/udsau/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
-    <a href="https://www.instagram.com/udsau_/" target="_blank" rel="noopener noreferrer">Instagram</a>
-  </div>
-
-  <!-- Chatbox to send messages -->
-  <div class="message-box-dark">
-    <form id="transmission-form" class="contact-form-dark">
-      <textarea id="sender-message" rows="3" required placeholder="Send me a Transmission! Leave your contact details if you'd like me to get back to you :)"></textarea>
-
-      <!-- SPAM TRAP -->
-  <input type="text" id="bot-field" style="display: none;" autocomplete="off">
-      <div class="form-bottom-row">
-        <input type="text" id="sender-name" placeholder="Your Name">
-        <button type="submit" id="submit-btn">Send</button>
+        <footer id="site-footer">
+          <p>Thank you for visiting!</p>
+        </footer>
       </div>
-    </form>
-  </div>
-</section>
-</main>
 
-    <footer>
-      <p>Thank you for visiting!</p>
-    </footer>
+      <!-- =========================================
+           2. PROJECTS SECTION
+           ========================================= -->
+      <div id="projects-tab" class="tab-section subpage-view">
+        <section id="projects">
+          <h2>Things I've Made</h2>
+          <p>
+            Here's a collection of things I've worked on (or at least tried to)
+          </p>
+          <div class="projects-grid">
+            <article class="project-card project-success">
+              <p class="status project-type">
+                <span class="status-dot" aria-hidden="true"></span>
+                Web App
+              </p>
+              <h3>1. Habit Tracker</h3>
+
+              <p>
+                I wanted an app where I could track my habits and get a weekly
+                breakdown of how consistently I'd been following them. The habit
+                trackers I found were either paid or had complicated
+                interfaces, so I figured I'd just build one for myself. 
+              </p>
+              <a
+                href="https://github.com/udsau/Habit-tracker"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub ↗
+              </a>
+            </article>
+
+            <article class="project-card project-success">
+              <p class="status project-type">
+                <span class="status-dot" aria-hidden="true"></span>
+                Web App
+              </p>
+              <h3>2. Study Planner</h3>
+
+              <p>
+                Pretty much what the name suggests. You can write down your study
+                goals, mark them as completed, and use the built in timer to track
+                your study sessions. Both the timer and tasks are on one page, so
+                there's no need to keep switching between tabs.
+              </p>
+              <a
+                href="https://github.com/udsau/Study-Planner"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub ↗
+              </a>
+            </article>
+
+            <article class="project-card project-success">
+              <p class="status project-type">
+                <span class="status-dot" aria-hidden="true"></span>
+                Hardware
+              </p>
+              <h3>3. Bluetooth Controlled Car</h3>
+
+              <p>
+                A small car controlled over Bluetooth. Not much to explain here.
+                It does what it says on the tin.
+              </p>
+              <a
+                href="https://github.com/udsau/Bluetooth-Controlled-Car"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub ↗
+              </a>
+            </article>
+
+            <article class="project-card project-unsuccessful">
+              <p class="status unsuccessful project-type">
+                <span class="status-dot" aria-hidden="true"></span>
+                Web App
+              </p>
+              <h3>4. Itinera</h3>
+
+              <p>
+                I wanted to build an LLM powered travel planner for a hackathon
+                with a team. Let's just say it didn't quite work out as planned.
+                We underestimated the complexity of the project and got a little
+                too ambitious with the backend. (A messy learning experience to
+                put it mildly)
+              </p>
+              <a
+                href="https://github.com/udsau/Itinera"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub ↗
+              </a>
+            </article>
+
+            <article class="project-card project-success">
+              <p class="status project-type">
+                <span class="status-dot" aria-hidden="true"></span>
+                Portfolio
+              </p>
+              <h3>5. Personal Website (This)</h3>
+
+              <p>
+                An excuse to build something for myself and have fun with it. Life is too short to keep your personality on mute. :p
+              </p>
+              <a
+                href="https://github.com/udsau/Personal-site"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub ↗
+              </a>
+            </article>
+
+            <article class="project-card project-unsuccessful">
+              <p class="status unsuccessful project-type">
+                <span class="status-dot" aria-hidden="true"></span>
+                Web App
+              </p>
+              <h3>6. Medic.in</h3>
+              <p>
+                Built this during a hackathon with my team. I worked on the maps
+                section using openstreetmap (osm), which was my first time working
+                with an api. We got selected for the first round by presenting our
+                prototype, but eventually dropped the project. Still, a fun
+                learning experience.
+              </p>
+              <a
+                href="https://github.com/empirea9/Health-test"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub ↗
+              </a>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- =========================================
+           3. PHOTOGRAPHY SECTION
+           ========================================= -->
+      <div id="photography-tab" class="tab-section subpage-view">
+        <section id="photography">
+          <h2>Through my lens</h2>
+
+          <div class="photography-grid">
+            <figure class="photo-frame">
+              <img
+                src="images/photography/birds.jpg"
+                alt="Fleeting departures"
+              />
+              <figcaption>Fleeting departures</figcaption>
+            </figure>
+
+            <figure class="photo-frame">
+              <img
+                src="images/photography/busyroadedit.jpg"
+                alt="Blur of neon pulses through the city"
+              />
+              <figcaption>Blur of neon pulses through the city</figcaption>
+            </figure>
+
+            <figure class="photo-frame">
+              <img
+                src="images/photography/monument.jpg"
+                alt="Weathering Stone"
+              />
+              <figcaption>Weathering Stone</figcaption>
+            </figure>
+
+            <figure class="photo-frame">
+              <img
+                src="images/photography/streetlight.jpg"
+                alt="Solitary"
+              />
+              <figcaption>Solitary</figcaption>
+            </figure>
+
+            <figure class="photo-frame">
+              <img
+                src="images/photography/catnew.jpeg"
+                alt="An orange car"
+              />
+              <figcaption>An orange car</figcaption>
+            </figure>
+
+            <figure class="photo-frame">
+              <img
+                src="images/photography/f1.jpg"
+                alt="Red Bull Racing RB14 showcar"
+              />
+              <figcaption>Red Bull Racing RB14 showcar</figcaption>
+            </figure>
+
+            <figure class="photo-frame">
+              <img
+                src="images/photography/prettysky.jpg"
+                alt="Crimson Horizon"
+              />
+              <figcaption>Crimson Horizon</figcaption>
+            </figure>
+
+            <figure class="photo-frame">
+              <img
+                src="images/photography/momchild.jpg"
+                alt="A Shared Glimpse"
+              />
+              <figcaption>A Shared Glimpse</figcaption>
+            </figure>
+
+            <figure class="photo-frame">
+              <img
+                src="images/photography/tajmahal.jpeg"
+                alt="Taj Mahal"
+              />
+              <figcaption>Love set in stone</figcaption>
+            </figure>
+
+            <figure class="photo-frame">
+              <img
+                src="images/photography/qutub.jpeg"
+                alt="Qutub Minar"
+              />
+              <figcaption>Standing Guard</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+
+      <!-- =========================================
+           4. ART SECTION
+           ========================================= -->
+      <div id="art-tab" class="tab-section subpage-view">
+        <section id="art">
+          <h2>Sketches</h2>
+          <div class="coming-soon-box">
+            <p class="coming-soon-text">Coming soon</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- =========================================
+           5. STAR CANVAs SECTION
+           ========================================= -->
+      <div id="canvas-tab" class="tab-section canvas-view">
+        <section id="constellation-studio">
+          <div class="canvas-hud">
+            <p class="canvas-hint">
+              click any star to begin connecting lines & paint your own constellation!
+            </p>
+            <div class="canvas-controls">
+              <button id="undo-canvas-btn" class="terminal-btn">Undo</button>
+              <button id="clear-canvas-btn" class="terminal-btn">Clear</button>
+              <button id="save-canvas-btn" class="terminal-btn primary-btn">
+                Save Design ↓
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
 
     <!-- Image Lightbox Modal -->
     <div id="image-modal" class="modal">
       <span class="close-modal">&times;</span>
 
-      <!-- New added feature: Photograph pops up -->
+      <!-- Photograph pops up -->
       <div class="modal-frame">
-        <img id="modal-img" />
+        <img id="modal-img" alt="" />
         <figcaption id="modal-caption"></figcaption>
       </div>
     </div>
+
     <script src="stars.js" defer></script>
     <script>
+      // Directional Celestial Glide Tab Switching Logic
+      const navTabs = Array.from(document.querySelectorAll(".nav-tab"));
+      const reducedMotionQuery = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+      let isTransitioning = false;
 
-      // Repetative animation for the typewriter effect
-      setInterval(function () {
-        const el = document.querySelector(".typewriter");
+      // Scroll-Reveal Text & Content Fade-In Logic
+      const revealSelector = [
+        "#about h2",
+        "#about p",
+        "#interests h2",
+        "#interests p",
+        "#contact h2",
+        "#contact .links-inline",
+        "#contact .message-box-dark",
+        "#site-footer",
+        "#projects > h2",
+        "#projects > p",
+        ".project-card",
+        "#photography > h2",
+        ".photography-grid",
+        "#art > h2",
+        ".coming-soon-box",
+        ".canvas-hud",
+      ].join(", ");
 
-        // Creates an exact copy of your h1 element
-        const newEl = el.cloneNode(true);
+      const revealElements = Array.from(
+        document.querySelectorAll(revealSelector)
+      );
+      revealElements.forEach((el) => el.classList.add("scroll-reveal"));
 
-        // Replaces the old h1 with the new one, forcing the animation to restart
-        el.parentNode.replaceChild(newEl, el);
-      }, 20000);
+      let scrollObserver = null;
+
+      function revealImmediately(elements) {
+        elements.forEach((el) => {
+          el.style.removeProperty("--reveal-delay");
+          el.classList.add("is-visible", "reveal-done");
+        });
+      }
+
+      if (reducedMotionQuery.matches || !("IntersectionObserver" in window)) {
+        revealImmediately(revealElements);
+      } else {
+        scrollObserver = new IntersectionObserver(
+          (entries) => {
+            const visibleEntries = entries.filter(
+              (entry) => entry.isIntersecting
+            );
+            visibleEntries.forEach((entry, batchIndex) => {
+              const el = entry.target;
+              const delay = Math.min(batchIndex * 85, 255);
+              el.style.setProperty("--reveal-delay", `${delay}ms`);
+              el.classList.add("is-visible");
+              scrollObserver.unobserve(el);
+
+              clearTimeout(el._revealTimer);
+              el._revealTimer = setTimeout(() => {
+                el.classList.add("reveal-done");
+              }, 900 + delay);
+            });
+          },
+          {
+            threshold: 0.08,
+            rootMargin: "0px 0px -48px 0px",
+          }
+        );
+
+        revealElements.forEach((el) => scrollObserver.observe(el));
+      }
+
+      function resetSectionReveal(section) {
+        if (!section || !scrollObserver || reducedMotionQuery.matches) return;
+        section.querySelectorAll(".scroll-reveal").forEach((el) => {
+          clearTimeout(el._revealTimer);
+          el.classList.remove("is-visible", "reveal-done");
+          el.style.removeProperty("--reveal-delay");
+          scrollObserver.observe(el);
+        });
+      }
+
+      function switchToTab(targetId) {
+        const targetTab = navTabs.find(
+          (t) => t.getAttribute("data-target") === targetId
+        );
+        const currentActive = document.querySelector(".tab-section.active");
+
+        if (
+          !targetTab ||
+          isTransitioning ||
+          (currentActive && currentActive.id === targetId)
+        ) {
+          return;
+        }
+
+        const nextIndex = navTabs.indexOf(targetTab);
+        const currentNavIndex = navTabs.findIndex((t) =>
+          t.classList.contains("active")
+        );
+        const direction = nextIndex >= currentNavIndex ? 1 : -1;
+
+        // Update active button state in floating dock
+        navTabs.forEach((t) => t.classList.remove("active"));
+        targetTab.classList.add("active");
+
+        const isCanvasTab = targetId === "canvas-tab";
+        const nextSection = document.getElementById(targetId);
+
+        if (reducedMotionQuery.matches) {
+          if (currentActive) currentActive.classList.remove("active");
+          document.body.classList.toggle("on-home", targetId === "about-tab");
+          if (typeof window.setCanvasPaintMode === "function") {
+            window.setCanvasPaintMode(isCanvasTab);
+          }
+          window.scrollTo({ top: 0, behavior: "instant" });
+          if (nextSection) nextSection.classList.add("active");
+          return;
+        }
+
+        isTransitioning = true;
+
+        // Launch rocket flyby aligned exactly with viewport flight angle
+        const rocketTransit = document.getElementById("rocket-transit");
+        if (rocketTransit) {
+          const flightDx = direction * 1.16 * window.innerWidth;
+          const flightDy = -0.56 * window.innerHeight;
+          const rocketAngle = (Math.atan2(flightDx, -flightDy) * 180) / Math.PI;
+          rocketTransit.style.setProperty(
+            "--rocket-angle",
+            `${rocketAngle.toFixed(2)}deg`
+          );
+          rocketTransit.classList.remove("fly-left", "fly-right");
+          void rocketTransit.offsetWidth;
+          rocketTransit.classList.add(direction > 0 ? "fly-right" : "fly-left");
+        }
+        if (!isCanvasTab && typeof window.triggerRocketBoost === "function") {
+          window.triggerRocketBoost(direction, 1300);
+        }
+
+        const outClass = direction > 0 ? "rocket-out-left" : "rocket-out-right";
+        const inClass = direction > 0 ? "rocket-in-right" : "rocket-in-left";
+
+        if (currentActive) {
+          currentActive.classList.add(outClass);
+        }
+
+        setTimeout(() => {
+          if (currentActive) {
+            currentActive.classList.remove("active", outClass);
+            resetSectionReveal(currentActive);
+          }
+
+          // Toggle stationary constellation studio mode ONLY when on "star canvas"
+          if (typeof window.setCanvasPaintMode === "function") {
+            window.setCanvasPaintMode(isCanvasTab);
+          }
+          document.body.classList.toggle("on-home", targetId === "about-tab");
+
+          // Instant jump to top so the new section opens cleanly without scrolling
+          window.scrollTo({ top: 0, behavior: "instant" });
+
+          if (nextSection) {
+            nextSection.classList.add("active", inClass);
+            setTimeout(() => {
+              nextSection.classList.remove(inClass);
+              if (rocketTransit) {
+                rocketTransit.classList.remove("fly-left", "fly-right");
+              }
+              isTransitioning = false;
+            }, 640);
+          } else {
+            isTransitioning = false;
+          }
+        }, 340);
+      }
+
+      navTabs.forEach((tab) => {
+        tab.addEventListener("click", function (e) {
+          e.preventDefault();
+          switchToTab(this.getAttribute("data-target"));
+        });
+      });
+
+      // Hero Constellation Shortcuts & Interactive Orbiting Planets
+      const constellationNodes = document.querySelectorAll(
+        ".constellation-node"
+      );
+      const constellationLines = document.querySelectorAll(
+        ".constellation-web line"
+      );
+
+      constellationNodes.forEach((node) => {
+        const nodeIdx = node.getAttribute("data-node-index");
+        const setLit = (active) => {
+          constellationLines.forEach((line) => {
+            const connected = (line.getAttribute("data-nodes") || "").split(
+              ","
+            );
+            if (connected.includes(nodeIdx)) {
+              line.classList.toggle("lit", active);
+            }
+          });
+        };
+
+        node.addEventListener("mouseenter", () => setLit(true));
+        node.addEventListener("mouseleave", () => setLit(false));
+        node.addEventListener("focus", () => setLit(true));
+        node.addEventListener("blur", () => setLit(false));
+        node.addEventListener("click", () => {
+          const targetId = node.getAttribute("data-go");
+          if (targetId) switchToTab(targetId);
+        });
+      });
+
+      document.querySelectorAll(".orbit-planet").forEach((planet) => {
+        planet.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const rect = planet.getBoundingClientRect();
+          if (typeof window.launchShootingStar === "function") {
+            window.launchShootingStar(
+              rect.left + rect.width / 2,
+              rect.top + rect.height / 2
+            );
+          }
+          planet.classList.remove("is-pulsing");
+          void planet.offsetWidth;
+          planet.classList.add("is-pulsing");
+        });
+      });
+
+      // Hero Title Simple Fade-In + Ongoing Aurora Color Wave Setup
+      const heroTitle = document.querySelector(".hero-title");
+      const heroFlanks = document.querySelectorAll(".hero-flank");
+      if (heroTitle) {
+        const titleText = heroTitle.textContent.trim();
+        heroTitle.textContent = "";
+        Array.from(titleText).forEach((char, idx) => {
+          const span = document.createElement("span");
+          span.className = "hero-char";
+          span.setAttribute("aria-hidden", "true");
+          span.style.setProperty("--char-delay", `${idx * 42}ms`);
+          span.textContent = char;
+          heroTitle.appendChild(span);
+        });
+
+        const revealHeroElements = () => {
+          heroTitle.classList.add("is-revealed");
+          heroFlanks.forEach((flank) => flank.classList.add("is-revealed"));
+        };
+
+        if (document.readyState === "complete") {
+          setTimeout(revealHeroElements, 450);
+        } else {
+          window.addEventListener("load", () =>
+            setTimeout(revealHeroElements, 450)
+          );
+        }
+      }
+
+      // Wide-Screen Left-Side Devices (Observatory Radar & Real-Photo Telescope)
+      const radarTrigger = document.getElementById("radar-trigger");
+      const telemetryTarget = document.getElementById("telemetry-target");
+      const telemetryDetail = document.getElementById("telemetry-detail");
+
+      function fireMeteorShower() {
+        if (typeof window.launchShootingStar !== "function") return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        [0, 140, 290].forEach((delay, idx) => {
+          setTimeout(() => {
+            window.launchShootingStar(
+              w * (0.14 + idx * 0.24 + Math.random() * 0.1),
+              h * (0.12 + Math.random() * 0.22)
+            );
+          }, delay);
+        });
+        if (radarTrigger) {
+          radarTrigger.classList.remove("is-pinging");
+          void radarTrigger.offsetWidth;
+          radarTrigger.classList.add("is-pinging");
+        }
+        setTelemetry("meteor burst", "shooting stars launched");
+      }
+
+      let telemetryTimer = null;
+      function setTelemetry(target, detail) {
+        if (!telemetryTarget || !telemetryDetail) return;
+        telemetryTarget.textContent = target;
+        telemetryDetail.textContent = detail;
+        clearTimeout(telemetryTimer);
+        telemetryTimer = setTimeout(() => {
+          telemetryTarget.textContent = "Earth orbit";
+          telemetryDetail.textContent = 'currently working on an arduino project';
+        }, 4200);
+      }
+
+      if (radarTrigger) {
+        radarTrigger.addEventListener("click", fireMeteorShower);
+      }
+
+      const heroEl = document.getElementById("hero");
+      const planetTooltip = document.getElementById("planet-tooltip");
+      let activeTooltipPlanet = null;
+      let tooltipRaf = null;
+
+      function positionPlanetTooltip() {
+        if (!activeTooltipPlanet || !planetTooltip || !heroEl) return;
+        const rect = activeTooltipPlanet.getBoundingClientRect();
+        const heroRect = heroEl.getBoundingClientRect();
+        planetTooltip.style.left = `${(rect.left + rect.width / 2 - heroRect.left).toFixed(1)}px`;
+        planetTooltip.style.top = `${(rect.top - heroRect.top).toFixed(1)}px`;
+      }
+
+      function trackPlanetTooltip() {
+        if (!activeTooltipPlanet) return;
+        positionPlanetTooltip();
+        tooltipRaf = requestAnimationFrame(trackPlanetTooltip);
+      }
+
+      document.querySelectorAll(".orbit-planet").forEach((planet) => {
+        const label = planet.querySelector(".planet-label")?.textContent?.trim();
+        if (!label) return;
+        const [name, detail] = label.split("·").map((s) => s.trim());
+        const show = () => {
+          setTelemetry(`${name}`, detail || "orbital body");
+          if (!planetTooltip) return;
+          activeTooltipPlanet = planet;
+          planetTooltip.textContent = label;
+          positionPlanetTooltip();
+          planetTooltip.classList.add("is-visible");
+          cancelAnimationFrame(tooltipRaf);
+          tooltipRaf = requestAnimationFrame(trackPlanetTooltip);
+        };
+        const hide = () => {
+          if (activeTooltipPlanet !== planet) return;
+          activeTooltipPlanet = null;
+          cancelAnimationFrame(tooltipRaf);
+          if (planetTooltip) {
+            planetTooltip.classList.remove("is-visible");
+          }
+        };
+        planet.addEventListener("mouseenter", show);
+        planet.addEventListener("focus", show);
+        planet.addEventListener("mouseleave", hide);
+        planet.addEventListener("blur", hide);
+      });
+
+      const nodeDetails = {
+        photography: "moments through my lens",
+        projects: "stuff i built",
+        sketch: "under development",
+        "star canvas": "paint your own constellation!",
+      };
+      constellationNodes.forEach((node) => {
+        const label = node.querySelector(".node-label")?.textContent?.trim();
+        if (!label) return;
+        const show = () =>
+          setTelemetry(`portal: ${label}`, nodeDetails[label] || "explore");
+        node.addEventListener("mouseenter", show);
+        node.addEventListener("focus", show);
+      });
+
+      // Wide-Screen Top-Right Simple Circular Telescope (Left/Right Arrows + Click to Open Full Image)
+      const telescopeEyepiece = document.getElementById("telescope-eyepiece");
+      const telescopePrevBtn = document.getElementById("telescope-prev");
+      const telescopeNextBtn = document.getElementById("telescope-next");
+      const telescopeDevice = document.querySelector(".telescope-device");
+      const eyepieceSlides = Array.from(
+        document.querySelectorAll("#telescope-eyepiece .eyepiece-photo")
+      );
+      const eyepieceBezel = document.getElementById("eyepiece-bezel");
+      const telescopeTarget = document.getElementById("telescope-target");
+      const telescopeDetail = document.getElementById("telescope-detail");
+
+      const deepSkyTargets = [
+        {
+          name: "Orion Nebula M42",
+          detail: "Hubble | 1,344 ly",
+        },
+        {
+          name: "Pillars of Creation M16",
+          detail: "Hubble WFC3 | 6,500 ly",
+        },
+        {
+          name: "Helix Nebula NGC 7293",
+          detail: "Hubble | 650 ly",
+        },
+        {
+          name: "Black Hole M87*",
+          detail: "Event Horizon Telescope | 55M ly",
+        },
+        {
+          name: "Crab Nebula M1",
+          detail: "Hubble | 6,500 ly",
+        },
+      ];
+
+      let targetIdx = 0;
+      let pendingIdx = 0;
+      let bezelRotation = 0;
+
+      // Pre-decode all pre-mounted slides so swap is instantaneous
+      eyepieceSlides.forEach((img) => {
+        if (typeof img.decode === "function") {
+          img.decode().catch(() => {});
+        }
+      });
+
+      function activateTelescopeSlide(idx) {
+        const next = deepSkyTargets[idx];
+        eyepieceSlides.forEach((img, i) => {
+          img.classList.toggle("is-active", i === idx);
+        });
+        telescopeTarget.textContent = next.name;
+        telescopeDetail.textContent = next.detail;
+      }
+
+      function slewTelescope(step = 1) {
+        if (eyepieceSlides.length === 0 || !telescopeTarget || !telescopeDetail) {
+          return;
+        }
+        const total = deepSkyTargets.length;
+        const chosenIdx = ((pendingIdx + step) % total + total) % total;
+        pendingIdx = chosenIdx;
+        bezelRotation += step * 72;
+
+        if (eyepieceBezel) {
+          eyepieceBezel.style.transform = `rotate(${bezelRotation}deg)`;
+        }
+
+        const nextImg = eyepieceSlides[chosenIdx];
+        if (nextImg.complete && nextImg.naturalWidth > 0) {
+          targetIdx = chosenIdx;
+          activateTelescopeSlide(chosenIdx);
+          return;
+        }
+
+        telescopeDetail.textContent = "slewing to target...";
+        const finishSlew = () => {
+          if (pendingIdx !== chosenIdx) return;
+          targetIdx = chosenIdx;
+          activateTelescopeSlide(chosenIdx);
+        };
+        nextImg.addEventListener("load", finishSlew, { once: true });
+        nextImg.addEventListener("error", finishSlew, { once: true });
+      }
+
+      if (telescopePrevBtn) {
+        telescopePrevBtn.addEventListener("click", () => slewTelescope(-1));
+      }
+
+      if (telescopeNextBtn) {
+        telescopeNextBtn.addEventListener("click", () => slewTelescope(1));
+      }
+
+      if (telescopeDevice) {
+        telescopeDevice.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            slewTelescope(-1);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            slewTelescope(1);
+          }
+        });
+      }
+
+      if (telescopeEyepiece) {
+        telescopeEyepiece.addEventListener("click", () => {
+          const activeImg = eyepieceSlides[targetIdx];
+          const targetInfo = deepSkyTargets[targetIdx];
+          if (!activeImg || !targetInfo || typeof window.openImageModal !== "function") {
+            return;
+          }
+          window.openImageModal({
+            src: activeImg.src,
+            alt: activeImg.alt,
+            caption: `${targetInfo.name} — ${targetInfo.detail}`,
+          });
+        });
+      }
+
+      // ================================================================
+      // SPACE INTEL TERMINAL — ADD OR EDIT YOUR OWN SPACE FACTS BELOW!
+      // ================================================================
+      const spaceFacts = [
+        "if you were to fall into a black hole, a person watching you would see you slow down & frozen near the event horizon, turning red then quickly fading away.",
+        "if you manage to orbit near a supermassive black hole for a few hours, you could return to Earth thousands of years in the future.",
+        "if you were to travel back in time & manage to change any past event, your actions would branch off into a brand new parallel universe, leaving your original reality intact.",
+        "according to physics, the big bang should have created equal amounts of matter and antimatter (which would have completely annihilated each other). But, how did a tiny fraction of regular matter survive to build the entire visible universe?",
+        "are you aware of dark matter? it makes up about 27% of the universe but we can't see or detect it since it does not emit or absorb light! we only know it's there because of its gravitational effects on visible matter.",
+      ];
+
+      const cyberTerminal = document.getElementById("cyber-terminal");
+      const cyberFactText = document.getElementById("cyber-fact-text");
+      const cyberStatus = document.getElementById("cyber-status");
+      const cyberPrevBtn = document.getElementById("cyber-prev");
+      const cyberNextBtn = document.getElementById("cyber-next");
+
+      const cyberGlyphs = "01#%&*+/<>[]^~";
+      let factIdx = 0;
+      let decryptTimer = null;
+      let factCycleTimer = null;
+      let isHoveringCyber = false;
+
+      function renderCyberFact(idx) {
+        if (!cyberFactText || spaceFacts.length === 0) return;
+        clearInterval(decryptTimer);
+
+        const targetText = spaceFacts[idx];
+
+        if (reducedMotionQuery.matches) {
+          cyberFactText.textContent = targetText;
+          if (cyberStatus) {
+            cyberStatus.textContent = `[${String(idx + 1).padStart(2, "0")}]`;
+            cyberStatus.classList.remove("is-decrypting");
+          }
+          return;
+        }
+
+        if (cyberStatus) {
+          cyberStatus.textContent = "[DECRYPTING_STREAM]";
+          cyberStatus.classList.add("is-decrypting");
+        }
+
+        let revealed = 0;
+        const stepSize = Math.max(1, Math.ceil(targetText.length / 26));
+        decryptTimer = setInterval(() => {
+          let out = "";
+          for (let i = 0; i < targetText.length; i++) {
+            const ch = targetText[i];
+            if (i < revealed || ch === " ") {
+              out += ch;
+            } else if (i < revealed + 7) {
+              out += cyberGlyphs[Math.floor(Math.random() * cyberGlyphs.length)];
+            } else {
+              out += "·";
+            }
+          }
+          cyberFactText.textContent = out;
+          revealed += stepSize;
+
+          if (revealed > targetText.length) {
+            clearInterval(decryptTimer);
+            cyberFactText.textContent = targetText;
+            if (cyberStatus) {
+              cyberStatus.textContent = `[${String(idx + 1).padStart(2, "0")}]`;
+              cyberStatus.classList.remove("is-decrypting");
+            }
+          }
+        }, 28);
+      }
+
+      function stepCyberFact(delta) {
+        if (spaceFacts.length === 0) return;
+        factIdx = ((factIdx + delta) % spaceFacts.length + spaceFacts.length) % spaceFacts.length;
+        renderCyberFact(factIdx);
+      }
+
+      function restartFactCycle() {
+        clearInterval(factCycleTimer);
+        if (isHoveringCyber || reducedMotionQuery.matches || spaceFacts.length <= 1) return;
+        factCycleTimer = setInterval(() => {
+          if (!isHoveringCyber) stepCyberFact(1);
+        }, 5000);
+      }
+
+      if (cyberPrevBtn) {
+        cyberPrevBtn.addEventListener("click", () => {
+          stepCyberFact(-1);
+          restartFactCycle();
+        });
+      }
+
+      if (cyberNextBtn) {
+        cyberNextBtn.addEventListener("click", () => {
+          stepCyberFact(1);
+          restartFactCycle();
+        });
+      }
+
+      if (cyberTerminal) {
+        cyberTerminal.addEventListener("mouseenter", () => {
+          isHoveringCyber = true;
+          clearInterval(factCycleTimer);
+        });
+        cyberTerminal.addEventListener("mouseleave", () => {
+          isHoveringCyber = false;
+          restartFactCycle();
+        });
+      }
+
+      renderCyberFact(0);
+      restartFactCycle();
+
+      // Wide-Screen Left-Side Web Audio API Space Synthesizer & Visualizer
+      const audioDevice = document.getElementById("audio-device");
+      const audioDial = document.getElementById("audio-dial");
+      const audioCanvas = document.getElementById("audio-visualizer");
+      const audioVolume = document.getElementById("audio-volume");
+      const presetButtons = Array.from(
+        document.querySelectorAll(".audio-preset-btn")
+      );
+
+      const soundPresets = {
+        nebula: {
+          freqs: [82.41, 110.0, 164.81, 220.0],
+          cutoff: 480,
+          noiseGain: 0.02,
+          chimes: false,
+        },
+        wind: {
+          freqs: [65.41, 98.0, 146.83],
+          cutoff: 620,
+          noiseGain: 0.1,
+          chimes: false,
+        },
+        pulsar: {
+          freqs: [73.42, 110.0, 164.81],
+          cutoff: 520,
+          noiseGain: 0.015,
+          chimes: true,
+        },
+      };
+
+      let audioCtx = null;
+      let masterGain = null;
+      let analyser = null;
+      let presetFilter = null;
+      let noiseGainNode = null;
+      let activeOscs = [];
+      let chimeTimer = null;
+      let isAudioPlaying = false;
+      let currentPreset = "nebula";
+      let visualizerRaf = null;
+
+      function ensureAudioGraph() {
+        if (audioCtx) return true;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return false;
+
+        audioCtx = new AudioCtx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0;
+
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64;
+        analyser.smoothingTimeConstant = 0.85;
+
+        presetFilter = audioCtx.createBiquadFilter();
+        presetFilter.type = "lowpass";
+        presetFilter.frequency.value = soundPresets[currentPreset].cutoff;
+        presetFilter.Q.value = 1.4;
+
+        // Subtle LFO modulating filter cutoff for organic space movement
+        const lfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
+        lfo.frequency.value = 0.09;
+        lfoGain.gain.value = 110;
+        lfo.connect(lfoGain);
+        lfoGain.connect(presetFilter.frequency);
+        lfo.start();
+
+        // Filtered ambient noise layer (for solar wind / space air)
+        const bufferSize = audioCtx.sampleRate * 2;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + 0.03 * white) / 1.03;
+          lastOut = output[i];
+          output[i] *= 2.5;
+        }
+        const noiseSource = audioCtx.createBufferSource();
+        noiseSource.buffer = noiseBuffer;
+        noiseSource.loop = true;
+
+        noiseGainNode = audioCtx.createGain();
+        noiseGainNode.gain.value = soundPresets[currentPreset].noiseGain;
+        noiseSource.connect(noiseGainNode);
+        noiseGainNode.connect(presetFilter);
+        noiseSource.start();
+
+        presetFilter.connect(masterGain);
+        masterGain.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        return true;
+      }
+
+      function rebuildPresetVoices() {
+        if (!audioCtx || !presetFilter) return;
+        const now = audioCtx.currentTime;
+        const cfg = soundPresets[currentPreset];
+
+        activeOscs.forEach(({ osc, gain }) => {
+          try {
+            gain.gain.cancelScheduledValues(now);
+            gain.gain.setTargetAtTime(0, now, 0.12);
+            osc.stop(now + 0.5);
+          } catch (_) {}
+        });
+        activeOscs = [];
+        clearInterval(chimeTimer);
+
+        cfg.freqs.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = idx % 2 === 0 ? "sine" : "triangle";
+          osc.frequency.value = freq;
+          gain.gain.value = 0.13 / (idx * 0.45 + 1);
+          osc.connect(gain);
+          gain.connect(presetFilter);
+          osc.start();
+          activeOscs.push({ osc, gain });
+        });
+
+        presetFilter.frequency.setTargetAtTime(cfg.cutoff, now, 0.35);
+        if (noiseGainNode) {
+          noiseGainNode.gain.setTargetAtTime(cfg.noiseGain, now, 0.35);
+        }
+
+        if (cfg.chimes) {
+          const notes = [293.66, 329.63, 440, 523.25, 659.25];
+          const playChime = () => {
+            if (!isAudioPlaying || !audioCtx) return;
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = notes[Math.floor(Math.random() * notes.length)];
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.065, t + 0.08);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(t);
+            osc.stop(t + 2.5);
+          };
+          playChime();
+          chimeTimer = setInterval(playChime, 2400);
+        }
+      }
+
+      let userPausedAudio = false;
+
+      function updateAudioUI() {
+        if (audioDevice) {
+          audioDevice.classList.toggle("is-playing", isAudioPlaying);
+        }
+        if (audioDial) {
+          audioDial.setAttribute("aria-pressed", String(isAudioPlaying));
+          audioDial.title = isAudioPlaying
+            ? "Click to pause space audio"
+            : "Click to play space audio";
+        }
+      }
+
+      function drawAudioVisualizer() {
+        if (!audioCanvas) return;
+        const vctx = audioCanvas.getContext("2d");
+        const w = audioCanvas.width;
+        const h = audioCanvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        vctx.clearRect(0, 0, w, h);
+
+        let avg = 0;
+        const bars = 28;
+        let data = null;
+
+        if (isAudioPlaying && analyser) {
+          data = new Uint8Array(analyser.frequencyBinCount);
+          analyser.getByteFrequencyData(data);
+          for (let i = 0; i < data.length; i++) avg += data[i];
+          avg = avg / data.length / 255;
+        }
+
+        const baseR = w * 0.27 + avg * 9;
+        vctx.beginPath();
+        vctx.arc(cx, cy, baseR, 0, Math.PI * 2);
+        vctx.strokeStyle = isAudioPlaying
+          ? `rgba(196, 181, 253, ${0.42 + avg * 0.45})`
+          : "rgba(142, 187, 255, 0.24)";
+        vctx.lineWidth = 1.4;
+        vctx.stroke();
+
+        for (let i = 0; i < bars; i++) {
+          const angle = (i / bars) * Math.PI * 2 - Math.PI / 2;
+          const amp = data ? data[i % data.length] / 255 : 0.08;
+          const len = isAudioPlaying ? 4 + amp * 20 : 4;
+          const r1 = baseR + 5;
+          const r2 = r1 + len;
+          vctx.beginPath();
+          vctx.moveTo(cx + Math.cos(angle) * r1, cy + Math.sin(angle) * r1);
+          vctx.lineTo(cx + Math.cos(angle) * r2, cy + Math.sin(angle) * r2);
+          vctx.strokeStyle = isAudioPlaying
+            ? `rgba(142, 187, 255, ${0.38 + amp * 0.6})`
+            : "rgba(142, 187, 255, 0.2)";
+          vctx.lineWidth = 1.6;
+          vctx.lineCap = "round";
+          vctx.stroke();
+        }
+
+        if (isAudioPlaying && !reducedMotionQuery.matches) {
+          visualizerRaf = requestAnimationFrame(drawAudioVisualizer);
+        }
+      }
+
+      function activateAudioPlayback() {
+        if (!audioCtx || !masterGain || isAudioPlaying) return;
+        isAudioPlaying = true;
+        const now = audioCtx.currentTime;
+        const vol = (Number(audioVolume?.value || 45) / 100) * 0.85;
+        rebuildPresetVoices();
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setTargetAtTime(vol, now, 0.25);
+        cancelAnimationFrame(visualizerRaf);
+        drawAudioVisualizer();
+        updateAudioUI();
+      }
+
+      function startSpaceAudioFromGesture() {
+        if (!ensureAudioGraph()) {
+          if (audioDial) audioDial.title = "Web Audio unsupported";
+          return;
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx
+            .resume()
+            .then(() => {
+              if (!userPausedAudio && !isAudioPlaying && audioCtx.state === "running") {
+                activateAudioPlayback();
+              }
+            })
+            .catch(() => {});
+        }
+        activateAudioPlayback();
+      }
+
+      function pauseSpaceAudio() {
+        if (!audioCtx || !masterGain) return;
+        isAudioPlaying = false;
+        const now = audioCtx.currentTime;
+        clearInterval(chimeTimer);
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setTargetAtTime(0, now, 0.2);
+        cancelAnimationFrame(visualizerRaf);
+        drawAudioVisualizer();
+        updateAudioUI();
+      }
+
+      function toggleSpaceAudio() {
+        if (isAudioPlaying) {
+          userPausedAudio = true;
+          pauseSpaceAudio();
+        } else {
+          userPausedAudio = false;
+          startSpaceAudioFromGesture();
+        }
+      }
+
+      if (audioDial) {
+        audioDial.addEventListener("click", toggleSpaceAudio);
+      }
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextPreset = btn.getAttribute("data-preset");
+          if (!nextPreset || !soundPresets[nextPreset]) return;
+          currentPreset = nextPreset;
+          presetButtons.forEach((b) =>
+            b.classList.toggle("is-active", b === btn)
+          );
+          if (!isAudioPlaying) {
+            userPausedAudio = false;
+            startSpaceAudioFromGesture();
+            return;
+          }
+          if (audioCtx) rebuildPresetVoices();
+          updateAudioUI();
+        });
+      });
+
+      if (audioVolume) {
+        audioVolume.addEventListener("input", () => {
+          if (!audioCtx || !masterGain || !isAudioPlaying) return;
+          const vol = (Number(audioVolume.value) / 100) * 0.85;
+          masterGain.gain.setTargetAtTime(vol, audioCtx.currentTime, 0.08);
+        });
+      }
+
+      drawAudioVisualizer();
+
+      // Autoplay nebula sound immediately on load if permitted; otherwise unlock on first user interaction
+      (function initNebulaAutoplay() {
+        if (!ensureAudioGraph() || !audioCtx) return;
+
+        const unlockEvents = ["pointerdown", "pointerup", "click", "keydown", "touchend"];
+        const cleanupUnlock = () => {
+          unlockEvents.forEach((evt) =>
+            window.removeEventListener(evt, handleFirstGesture, true)
+          );
+        };
+
+        audioCtx.addEventListener("statechange", () => {
+          if (audioCtx.state === "running") {
+            if (!userPausedAudio && !isAudioPlaying) {
+              activateAudioPlayback();
+            }
+            cleanupUnlock();
+          }
+        });
+
+        const handleFirstGesture = (e) => {
+          if (
+            e.target &&
+            typeof e.target.closest === "function" &&
+            (e.target.closest("#audio-dial") || e.target.closest(".audio-preset-btn"))
+          ) {
+            if (audioCtx.state === "running") cleanupUnlock();
+            return;
+          }
+          if (userPausedAudio || isAudioPlaying) {
+            if (audioCtx.state === "running") cleanupUnlock();
+            return;
+          }
+          audioCtx
+            .resume()
+            .then(() => {
+              if (!userPausedAudio && !isAudioPlaying && audioCtx.state === "running") {
+                activateAudioPlayback();
+                cleanupUnlock();
+              }
+            })
+            .catch(() => {});
+        };
+
+        if (audioCtx.state === "running") {
+          activateAudioPlayback();
+          return;
+        }
+
+        // Non-blocking attempt to resume immediately; registers gesture unlock unconditionally
+        audioCtx
+          .resume()
+          .then(() => {
+            if (!userPausedAudio && !isAudioPlaying && audioCtx.state === "running") {
+              activateAudioPlayback();
+              cleanupUnlock();
+            }
+          })
+          .catch(() => {});
+
+        unlockEvents.forEach((evt) =>
+          window.addEventListener(evt, handleFirstGesture, {
+            capture: true,
+            passive: true,
+          })
+        );
+      })();
     </script>
     <script>
-      
-      // Fades the aurora out dynamically as you scroll down
+      // Fades the aurora out dynamically as you scroll down on About Me
       window.addEventListener("scroll", function () {
-        const heroImage = document.querySelector("#hero::before");
         const heroSection = document.getElementById("hero");
+        if (!heroSection) return;
 
-        // Calculates how far you've scrolled relative to the screen height
         let scrollPosition = window.scrollY;
         let fadeCalculation = 1 - scrollPosition / window.innerHeight;
 
-        // Prevents it from going negative
         if (fadeCalculation < 0) fadeCalculation = 0;
 
-        // Applies the new opacity directly to the hero section background
         heroSection.style.setProperty("--scroll-opacity", fadeCalculation);
       });
-      // Lightbox Modal Logic
+
+      // Photography Multi-Column Sliding Gallery
+      const photoGrid = document.querySelector(".photography-grid");
+      if (photoGrid) {
+        const originalFrames = Array.from(
+          photoGrid.querySelectorAll(".photo-frame")
+        );
+        const mobilePhotoQuery = window.matchMedia("(max-width: 700px)");
+        const colFactors = [1, 1.15, 0.94, 1.08];
+
+        function buildPhotographyColumns() {
+          const colCount = mobilePhotoQuery.matches ? 2 : 4;
+          const buckets = Array.from({ length: colCount }, () => []);
+
+          originalFrames.forEach((frame, index) => {
+            buckets[index % colCount].push(frame);
+          });
+
+          photoGrid.textContent = "";
+
+          buckets.forEach((frames, colIndex) => {
+            const col = document.createElement("div");
+            col.className = `photo-column ${
+              colIndex % 2 === 1 ? "dir-down" : "dir-up"
+            }`;
+
+            const primaryGroup = document.createElement("div");
+            primaryGroup.className = "photo-group";
+            frames.forEach((frame) => primaryGroup.appendChild(frame));
+
+            // Ensure each half is tall enough to fill the viewport on tall screens
+            if (!reducedMotionQuery.matches) {
+              while (primaryGroup.children.length < 4 && frames.length > 0) {
+                frames.forEach((frame) =>
+                  primaryGroup.appendChild(frame.cloneNode(true))
+                );
+              }
+            }
+
+            const duration = Math.round(
+              primaryGroup.children.length *
+                11 *
+                colFactors[colIndex % colFactors.length]
+            );
+            const delay = -Math.round(
+              (duration * (colIndex + 1)) / (colCount + 1)
+            );
+
+            const track = document.createElement("div");
+            track.className = "photo-track";
+            track.style.setProperty("--slide-duration", `${duration}s`);
+            track.style.setProperty("--slide-delay", `${delay}s`);
+
+            const cloneGroup = primaryGroup.cloneNode(true);
+            cloneGroup.classList.add("is-clone");
+            cloneGroup.setAttribute("aria-hidden", "true");
+
+            track.appendChild(primaryGroup);
+            track.appendChild(cloneGroup);
+            col.appendChild(track);
+            photoGrid.appendChild(col);
+          });
+        }
+
+        buildPhotographyColumns();
+        mobilePhotoQuery.addEventListener("change", buildPhotographyColumns);
+      }
+
+      // Lightbox Modal Logic (shared by photography gallery & telescope lens)
       const modal = document.getElementById("image-modal");
       const modalImg = document.getElementById("modal-img");
       const modalCaption = document.getElementById("modal-caption");
-      const images = document.querySelectorAll(".photo-frame img");
       const closeBtn = document.querySelector(".close-modal");
+      function openImageModal({ src, alt = "", caption = "" }) {
+        if (!modal || !modalImg || !modalCaption || !src) return;
+        modal.classList.add("active");
+        modalImg.src = src;
+        modalImg.alt = alt;
+        modalCaption.textContent = caption;
+      }
+      window.openImageModal = openImageModal;
 
-      // Loop through all images and add a click event
-      images.forEach((img) => {
-        img.onclick = function () {
-          modal.classList.add("active");
-          modalImg.src = this.src;
-          modalCaption.innerHTML = this.nextElementSibling.innerHTML;
-        };
-      });
-
-      // Close the modal when clicking the X
-      closeBtn.onclick = function () {
+      function closeImageModal() {
+        if (!modal) return;
         modal.classList.remove("active");
-      };
+      }
 
-      // Close the modal ONLY if they click the blurred background (not the frame)
-      modal.onclick = function (e) {
-        if (e.target === modal) {
-          modal.classList.remove("active");
+      if (photoGrid) {
+        photoGrid.addEventListener("click", function (e) {
+          const clickedImg = e.target.closest(".photo-frame img");
+          if (!clickedImg) return;
+
+          openImageModal({
+            src: clickedImg.src,
+            alt: clickedImg.alt,
+            caption: clickedImg.nextElementSibling
+              ? clickedImg.nextElementSibling.textContent.trim()
+              : "",
+          });
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.onclick = closeImageModal;
+      }
+
+      if (modal) {
+        modal.onclick = function (e) {
+          if (e.target === modal) {
+            closeImageModal();
+          }
+        };
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal && modal.classList.contains("active")) {
+          closeImageModal();
         }
-      };
+      });
     </script>
     <script>
+      // ONLY run the custom cursor on desktop screens (wider than 768px)
+      if (window.matchMedia("(min-width: 768px)").matches) {
+        const cursorCircle = document.querySelector(".cursor-circle");
 
-  // ONLY run the custom cursor on desktop screens (wider than 768px)
-  if (window.matchMedia("(min-width: 768px)").matches) {
-      const cursorCircle = document.querySelector('.cursor-circle');
-      
-      let mouseX = 0, mouseY = 0;
-      let circleX = 0, circleY = 0;
+        let mouseX = 0,
+          mouseY = 0;
+        let circleX = 0,
+          circleY = 0;
 
-      window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        
-        cursorDot.style.top = `${mouseY}px`;
-      });
+        window.addEventListener("mousemove", (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+        });
 
-      function animateCursor() {
-        circleX += (mouseX - circleX) * 0.15;
-        circleY += (mouseY - circleY) * 0.15;
-        
-        cursorCircle.style.left = `${circleX}px`;
-        cursorCircle.style.top = `${circleY}px`;
-        
-        requestAnimationFrame(animateCursor);
+        function animateCursor() {
+          circleX += (mouseX - circleX) * 0.15;
+          circleY += (mouseY - circleY) * 0.15;
+
+          cursorCircle.style.left = `${circleX}px`;
+          cursorCircle.style.top = `${circleY}px`;
+
+          requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        const hoverTargetSelector =
+          "button, a, .photo-frame img, .close-modal";
+        document.addEventListener("mouseover", (e) => {
+          if (e.target.closest(hoverTargetSelector)) {
+            cursorCircle.classList.add("hovered");
+          }
+        });
+        document.addEventListener("mouseout", (e) => {
+          if (
+            e.target.closest(hoverTargetSelector) &&
+            (!e.relatedTarget || !e.relatedTarget.closest(hoverTargetSelector))
+          ) {
+            cursorCircle.classList.remove("hovered");
+          }
+        });
       }
-      animateCursor();
-
-      const hoverElements = document.querySelectorAll('button, a, .photo-frame img, .close-modal');
-      hoverElements.forEach(el => {
-        el.addEventListener('mouseenter', () => cursorCircle.classList.add('hovered'));
-        el.addEventListener('mouseleave', () => cursorCircle.classList.remove('hovered'));
-      });
-  }
-</script>
-<div id="npc-guide" class="npc-container">
-    <div class="npc-speech-bubble">
-        Hi, wanna make your own constellation? Click '<strong>Edit Constellation</strong>' then connect the stars!
-    </div>
-    <img src="character.png" alt="Guide Character" class="npc-image">
-</div>
-</body>
+    </script>
+  </body>
 </html>
