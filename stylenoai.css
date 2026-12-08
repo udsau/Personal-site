@@ -270,6 +270,14 @@ nav a:hover::after, nav a:focus-visible::after {
   letter-spacing: 0.3px;
 }
 
+.canvas-subhint {
+  margin: -4px 0 0 !important;
+  font-size: 0.8rem;
+  color: rgba(255, 241, 241, 0.842);
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+
 .canvas-controls {
   display: flex;
   flex-wrap: wrap;

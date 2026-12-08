@@ -75,13 +75,21 @@ if (canvas && ctx) {
       localStorage.getItem("userConstellationStars") || "[]"
     );
     if (Array.isArray(savedStars)) {
-      customStars = savedStars.filter(
-        (s) =>
-          s &&
-          typeof s.id === "string" &&
-          Number.isFinite(s.x) &&
-          Number.isFinite(s.y)
-      );
+      customStars = savedStars
+        .filter(
+          (s) =>
+            s &&
+            typeof s.id === "string" &&
+            Number.isFinite(s.x) &&
+            Number.isFinite(s.y)
+        )
+        .map((s) => ({
+          ...s,
+          radius: Math.min(1.5, Math.max(0.9, Number(s.radius) || 1.35)),
+          glowSpread: Number.isFinite(s.glowSpread) ? Math.min(2, s.glowSpread) : 2,
+          pulseDuration: 0,
+          pulseElapsed: 0,
+        }));
       for (const s of customStars) {
         const match = /^custom-(\d+)$/.exec(s.id);
         if (match) {
@@ -117,15 +125,6 @@ if (canvas && ctx) {
   function saveConstellationState() {
     localStorage.setItem("userConstellationLines", JSON.stringify(userLines));
     localStorage.setItem("userConstellationStars", JSON.stringify(customStars));
-  }
-
-  function pruneUnusedCustomStars() {
-    const usedIds = new Set();
-    for (const line of userLines) {
-      usedIds.add(line.s1);
-      usedIds.add(line.s2);
-    }
-    customStars = customStars.filter((s) => usedIds.has(s.id));
   }
 
   let selectedStar = null;
@@ -181,7 +180,6 @@ if (canvas && ctx) {
         saveConstellationState();
       } else if (userLines.length > 0) {
         userLines.pop();
-        pruneUnusedCustomStars();
         saveConstellationState();
       } else if (customStars.length > 0) {
         customStars.pop();
@@ -276,7 +274,10 @@ if (canvas && ctx) {
     mediumRatio,
     defaultTier = "tiny"
   ) {
-    const brightCount = total > 0 ? Math.max(1, Math.round(total * brightRatio)) : 0;
+    const brightCount =
+      total > 0 && brightRatio > 0
+        ? Math.max(1, Math.round(total * brightRatio))
+        : 0;
     const mediumCount = Math.round(total * mediumRatio);
     const tiers = [];
     for (let i = 0; i < total; i++) {
@@ -464,12 +465,15 @@ if (canvas && ctx) {
       x,
       y,
       tier: "medium",
-      radius: 1.4 + Math.random() * 0.4,
-      baseOpacity: 0.78 + Math.random() * 0.12,
+      radius: 1.25 + Math.random() * 0.25,
+      baseOpacity: 0.85 + Math.random() * 0.15,
+      glowSpread: 2,
       phase: Math.random() * Math.PI * 2,
       twinkleSpeed: 0.8 + Math.random() * 1.1,
       hex: color.hex,
       rgb: color.rgb,
+      pulseElapsed: 0,
+      pulseDuration: 420,
       isCustom: true,
     };
     customStars.push(star);
@@ -485,36 +489,26 @@ if (canvas && ctx) {
     const usableHeight = Math.max(48, height - margin * 2);
     const sampledPoints = samplePoissonDisc(usableWidth, usableHeight, 48, 58);
 
-    // Assign natural magnitude tiers: 70% small/faint, 22% medium, 8% bright
-    const tiers = buildShuffledTiers(sampledPoints.length, 0.08, 0.22, "small");
+    // 25% capped 1.3-1.5px stars with tight 2px glow, 75% crisp 0.9-1.2px pinpricks (zero blur)
+    const tiers = buildShuffledTiers(sampledPoints.length, 0, 0.25, "small");
 
     canvasStars = sampledPoints.map((pt, index) => {
       const tier = tiers[index];
-      let radius;
-      let baseOpacity;
-      let color;
-
-      if (tier === "bright") {
-        radius = 2.2 + predictableRandom() * 0.6;
-        baseOpacity = 1.0;
-        color = { hex: "#ffffff", rgb: "255, 255, 255" };
-      } else if (tier === "medium") {
-        radius = 1.4 + predictableRandom() * 0.6;
-        baseOpacity = 0.7 + predictableRandom() * 0.2;
-        color = pickStarColor(predictableRandom());
-      } else {
-        radius = 0.8 + predictableRandom() * 0.5;
-        baseOpacity = 0.35 + predictableRandom() * 0.3;
-        color = pickStarColor(predictableRandom());
-      }
+      const color = pickStarColor(predictableRandom());
+      const isMedium = tier === "medium";
 
       return {
         id: index,
         x: margin + pt.x,
         y: margin + pt.y,
         tier,
-        radius,
-        baseOpacity,
+        radius: isMedium
+          ? 1.3 + predictableRandom() * 0.2
+          : 0.9 + predictableRandom() * 0.3,
+        baseOpacity: isMedium
+          ? 0.78 + predictableRandom() * 0.22
+          : 0.42 + predictableRandom() * 0.33,
+        glowSpread: isMedium ? 2 : 0,
         phase: predictableRandom() * Math.PI * 2,
         twinkleSpeed: 0.7 + predictableRandom() * 1.3,
         hex: color.hex,
@@ -647,7 +641,7 @@ if (canvas && ctx) {
     }
     ctx.restore();
 
-    // 2. Three-tier stars (70% small crisp, 22% medium shadowBlur:4, 8% bright icy-blue radial glow)
+    // 2. Crisp pinprick stars (0.9-1.2px zero blur; largest capped at 1.5px with tight 2px glow)
     for (const star of allInteractiveStars) {
       if (!reducedMotion.matches) {
         star.phase += (star.twinkleSpeed * deltaTime) / 1000;
@@ -657,58 +651,69 @@ if (canvas && ctx) {
       const isConnected = connectedStarIds.has(star.id);
       const twinkle = reducedMotion.matches ? 0 : Math.sin(star.phase) * 0.04;
 
-      if (star.tier === "bright") {
-        const glowRadius = star.radius * (isHovered || isSelected ? 5.2 : 4.2);
-        const glow = ctx.createRadialGradient(
-          star.x,
-          star.y,
-          0,
-          star.x,
-          star.y,
-          glowRadius
+      let pulseScale = 1;
+      let pulseProgress = null;
+      if (
+        !hideEditorPreview &&
+        !reducedMotion.matches &&
+        star.pulseDuration > 0 &&
+        star.pulseElapsed < star.pulseDuration
+      ) {
+        star.pulseElapsed = Math.min(
+          star.pulseDuration,
+          star.pulseElapsed + deltaTime
         );
-        glow.addColorStop(0, "rgba(186, 230, 253, 0.58)");
-        glow.addColorStop(0.45, "rgba(142, 187, 255, 0.22)");
-        glow.addColorStop(1, "rgba(142, 187, 255, 0)");
+        const t = star.pulseElapsed / star.pulseDuration;
+        pulseProgress = t;
+        pulseScale =
+          1 + Math.sin(t * Math.PI) * 0.6 - (1 - t) * (1 - t) * 0.65;
+      }
 
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, glowRadius, 0, Math.PI * 2);
-        ctx.fillStyle = glow;
-        ctx.fill();
+      const drawRadius = star.radius * pulseScale;
 
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 255, 255, 1)";
-        ctx.fill();
-      } else if (star.tier === "medium") {
+      if (star.glowSpread > 0) {
         const opacity = isHovered
           ? 1
-          : Math.min(0.9, Math.max(0.7, star.baseOpacity + twinkle));
+          : Math.min(1, Math.max(0.75, star.baseOpacity + twinkle));
 
         ctx.save();
-        ctx.shadowBlur = 4;
+        ctx.shadowBlur = star.glowSpread;
         ctx.shadowColor = `rgba(${star.rgb}, 0.85)`;
         ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.arc(star.x, star.y, drawRadius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${star.rgb}, ${opacity})`;
         ctx.fill();
         ctx.restore();
       } else {
         const baseSmallOpacity = Math.min(
-          0.65,
-          Math.max(0.35, star.baseOpacity + twinkle)
+          0.75,
+          Math.max(0.42, star.baseOpacity + twinkle)
         );
         const opacity =
           isHovered || isSelected
             ? 0.95
             : isConnected
-              ? Math.max(0.72, baseSmallOpacity + 0.2)
+              ? Math.max(0.75, baseSmallOpacity + 0.18)
               : baseSmallOpacity;
 
         ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.arc(star.x, star.y, drawRadius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${star.rgb}, ${opacity})`;
         ctx.fill();
+      }
+
+      if (pulseProgress !== null && pulseProgress < 1) {
+        ctx.beginPath();
+        ctx.arc(
+          star.x,
+          star.y,
+          star.radius + 2 + pulseProgress * 10,
+          0,
+          Math.PI * 2
+        );
+        ctx.strokeStyle = `rgba(186, 230, 253, ${(1 - pulseProgress) * 0.45})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
       }
 
       if (isHovered && !isSelected) {
@@ -1161,28 +1166,48 @@ if (canvas && ctx) {
       } else {
         selectedStar = clickedStar;
       }
-    } else {
-      // Hybrid drawing: place a custom star vertex right where the user clicked
+    } else if (selectedStar) {
+      // Actively drawing: single-click on empty sky spawns a star and connects to it
       const newStar = createCustomStar(event.clientX, event.clientY);
-      if (selectedStar) {
-        userLines.push({
-          s1: selectedStar.id,
-          s2: newStar.id,
-          x1: selectedStar.x,
-          y1: selectedStar.y,
-          x2: newStar.x,
-          y2: newStar.y,
-        });
-        undoStack.push({ type: "line", createdStarId: newStar.id });
-      } else {
-        undoStack.push({ type: "star", starId: newStar.id });
-      }
+      userLines.push({
+        s1: selectedStar.id,
+        s2: newStar.id,
+        x1: selectedStar.x,
+        y1: selectedStar.y,
+        x2: newStar.x,
+        y2: newStar.y,
+      });
+      undoStack.push({ type: "line", createdStarId: newStar.id });
       saveConstellationState();
       selectedStar = newStar;
     }
 
     if (reducedMotion.matches) {
       drawStars(0);
+    }
+  });
+
+  window.addEventListener("dblclick", (event) => {
+    if (!isEditMode) return;
+
+    // Ignore double-clicks inside the top toolbar or bottom planet dock
+    if (
+      event.target.closest(".top-navbar") ||
+      event.target.closest(".canvas-hud")
+    ) {
+      return;
+    }
+
+    // Idle on empty sky: spawn a custom star and set it as the active starting star
+    if (!findCanvasStarAt(event.clientX, event.clientY)) {
+      const newStar = createCustomStar(event.clientX, event.clientY);
+      undoStack.push({ type: "star", starId: newStar.id });
+      saveConstellationState();
+      selectedStar = newStar;
+
+      if (reducedMotion.matches) {
+        drawStars(0);
+      }
     }
   });
 
