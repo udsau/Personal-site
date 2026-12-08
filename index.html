@@ -9,7 +9,13 @@
     />
 
     <title>My Space</title>
-    <link rel="stylesheet" href="./stylenoai.css?v=104" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./stylenoai.css?v=105" />
   </head>
 
   <body class="on-home">
@@ -135,56 +141,58 @@
         <div id="hero" class="hero">
           <!-- Interactive 3D Orbital Rings & Distinct Orbiting Planets -->
           <div class="hero-orbit-system" aria-hidden="true">
-            <div class="orbit-ring orbit-ring-1">
-              <div class="orbit-spinner">
-                <div class="orbit-anchor">
-                  <div class="planet-unspin">
-                    <div class="planet-untilt">
-                      <button type="button" class="orbit-planet planet-mars" aria-label="Mars" tabindex="-1">
-                        <span class="planet-label">stay curious</span>
-                      </button>
+            <div class="orbit-stage" id="orbit-stage">
+              <div class="orbit-ring orbit-ring-1">
+                <div class="orbit-spinner">
+                  <div class="orbit-anchor">
+                    <div class="planet-unspin">
+                      <div class="planet-untilt">
+                        <button type="button" class="orbit-planet planet-mars" aria-label="Mars" tabindex="-1">
+                          <span class="planet-label">stay curious</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="orbit-ring orbit-ring-2">
-              <div class="orbit-spinner">
-                <div class="orbit-anchor">
-                  <div class="planet-unspin">
-                    <div class="planet-untilt">
-                      <button type="button" class="orbit-planet planet-moon" aria-label="Luna moon" tabindex="-1">
-                        <span class="planet-label">how to not procastinate</span>
-                      </button>
+              <div class="orbit-ring orbit-ring-2">
+                <div class="orbit-spinner">
+                  <div class="orbit-anchor">
+                    <div class="planet-unspin">
+                      <div class="planet-untilt">
+                        <button type="button" class="orbit-planet planet-moon" aria-label="Luna moon" tabindex="-1">
+                          <span class="planet-label">how to not procastinate</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="orbit-ring orbit-ring-3">
-              <div class="orbit-spinner">
-                <div class="orbit-anchor">
-                  <div class="planet-unspin">
-                    <div class="planet-untilt">
-                      <button type="button" class="orbit-planet planet-aurora" aria-label="Aurora planet" tabindex="-1">
-                        <span class="planet-label">please bring back ironman</span>
-                      </button>
+              <div class="orbit-ring orbit-ring-3">
+                <div class="orbit-spinner">
+                  <div class="orbit-anchor">
+                    <div class="planet-unspin">
+                      <div class="planet-untilt">
+                        <button type="button" class="orbit-planet planet-aurora" aria-label="Aurora planet" tabindex="-1">
+                          <span class="planet-label">please bring back ironman</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="orbit-ring orbit-ring-4">
-              <div class="orbit-spinner">
-                <div class="orbit-anchor">
-                  <div class="planet-unspin">
-                    <div class="planet-untilt">
-                      <button type="button" class="orbit-planet planet-coral" aria-label="Coral exoplanet" tabindex="-1">
-                        <span class="planet-label">life is too short to keep your personality on mute</span>
-                      </button>
+              <div class="orbit-ring orbit-ring-4">
+                <div class="orbit-spinner">
+                  <div class="orbit-anchor">
+                    <div class="planet-unspin">
+                      <div class="planet-untilt">
+                        <button type="button" class="orbit-planet planet-coral" aria-label="Coral exoplanet" tabindex="-1">
+                          <span class="planet-label">life is too short to keep your personality on mute</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -255,214 +263,91 @@
             </div>
           </div>
 
-          <!-- Wide-Screen Left-Side Space Devices (Observatory & Space Audio) -->
-          <aside class="hero-flank hero-flank-left" aria-label="Observatory and space audio devices">
-            <section class="device-card" aria-label="Observatory radar device">
-              <div class="device-header">
-                <span class="device-title-group">
-                  <span class="flank-dot" aria-hidden="true"></span>
-                  <span>observatory</span>
-                </span>
-              </div>
+          <!-- Top-Left Live Status Pill -->
+          <div class="hero-peripheral observatory-status" aria-label="Current status">
+            <span class="status-live-dot" aria-hidden="true"></span>
+            <span class="observatory-text">working on an Arduino project</span>
+          </div>
 
-              <button
-                type="button"
-                id="radar-trigger"
-                class="radar-btn"
-                aria-label="Ping radar to launch shooting stars"
-                title="Click radar to launch shooting stars"
-              >
-                <span class="radar-ring"></span>
-                <span class="radar-ring inner"></span>
-                <span class="radar-sweep"></span>
-                <span class="radar-blip blip-1"></span>
-                <span class="radar-blip blip-2"></span>
-                <span class="radar-blip blip-3"></span>
-              </button>
+          <!-- Top-Right Telescope Trigger -->
+          <button
+            type="button"
+            id="telescope-trigger"
+            class="hero-peripheral cosmos-trigger"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="telescope-modal"
+            aria-label="Open Telescope Viewfinder"
+          >
+            <svg
+              class="cosmos-trigger-icon"
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.35"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="9" cy="9" r="5.5" />
+              <circle cx="9" cy="9" r="1.4" />
+              <line x1="9" y1="1.5" x2="9" y2="4.2" />
+              <line x1="9" y1="13.8" x2="9" y2="16.5" />
+              <line x1="1.5" y1="9" x2="4.2" y2="9" />
+              <line x1="13.8" y1="9" x2="16.5" y2="9" />
+            </svg>
+            <span class="cosmos-trigger-label">Telescope</span>
+          </button>
 
-              <div class="telemetry-readout" aria-live="polite">
-                <span id="telemetry-target" class="telemetry-target">earth orbit</span>
-                <span id="telemetry-detail" class="telemetry-detail">click radar or hover planet</span>
-              </div>
-            </section>
+          <!-- Bottom-Left Minimal Space Audio Player -->
+          <section id="audio-device" class="hero-peripheral audio-bar" aria-label="Space audio player">
+            <button
+              type="button"
+              id="audio-dial"
+              class="audio-play-btn"
+              aria-label="Play or pause ambient space audio"
+              aria-pressed="false"
+              title="Play / pause space audio"
+            >
+              <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <polygon points="4,2.5 13.5,8 4,13.5" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="3.5" y="2.5" width="3" height="11" rx="0.5" />
+                <rect x="9.5" y="2.5" width="3" height="11" rx="0.5" />
+              </svg>
+            </button>
 
-            <section id="audio-device" class="device-card audio-device" aria-label="Space audio dial">
-              <div class="device-header">
-                <span class="device-title-group">
-                  <span class="flank-dot dot-audio" aria-hidden="true"></span>
-                  <span>if we could hear space </span>
-                </span>
-              </div>
+            <div class="audio-tracks" role="group" aria-label="Soundscape presets">
+              <button type="button" class="audio-preset-btn is-active" data-preset="nebula">nebula</button>
+              <span class="audio-sep" aria-hidden="true">/</span>
+              <button type="button" class="audio-preset-btn" data-preset="wind">solar wind</button>
+              <span class="audio-sep" aria-hidden="true">/</span>
+              <button type="button" class="audio-preset-btn" data-preset="pulsar">pulsar</button>
+            </div>
 
-              <button
-                type="button"
-                id="audio-dial"
-                class="audio-dial"
-                aria-label="Play or pause ambient space audio"
-                aria-pressed="false"
-                title="Click to play / pause space audio"
-              >
-                <canvas id="audio-visualizer" width="186" height="186" aria-hidden="true"></canvas>
-                <span class="audio-center-icon" aria-hidden="true">
-                  <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="7,5 19,12 7,19" />
-                  </svg>
-                  <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
-                    <rect x="6" y="5" width="4" height="14" rx="1" />
-                    <rect x="14" y="5" width="4" height="14" rx="1" />
-                  </svg>
-                </span>
-              </button>
+            <div class="audio-volume-wrap">
+              <input
+                type="range"
+                id="audio-volume"
+                class="audio-slider"
+                min="0"
+                max="100"
+                value="45"
+                aria-label="Space audio volume"
+              />
+            </div>
+          </section>
 
-              <div class="audio-presets" role="group" aria-label="Soundscape presets">
-                <button type="button" class="audio-preset-btn is-active" data-preset="nebula">
-                  nebula
-                </button>
-                <button type="button" class="audio-preset-btn" data-preset="wind">
-                  solar wind
-                </button>
-                <button type="button" class="audio-preset-btn" data-preset="pulsar">
-                  pulsar
-                </button>
-              </div>
-
-              <label class="audio-volume-wrap" for="audio-volume">
-                <span>vol</span>
-                <input
-                  type="range"
-                  id="audio-volume"
-                  class="audio-slider"
-                  min="0"
-                  max="100"
-                  value="45"
-                  aria-label="Space audio volume"
-                />
-              </label>
-            </section>
-          </aside>
-
-          <!-- Wide-Screen Right-Side Telescope & Space Facts Terminal -->
-          <aside class="hero-flank hero-flank-right" aria-label="Deep-space telescope and space facts terminal">
-            <section class="device-card telescope-device" aria-label="Deep-space telescope device">
-              <div class="device-header">
-                <span class="device-title-group">
-                  <span class="flank-dot dot-scope" aria-hidden="true"></span>
-                  <span>telescope</span>
-                </span>
-              </div>
-
-              <div class="telescope-row">
-                <button
-                  type="button"
-                  id="telescope-prev"
-                  class="scope-arrow-btn"
-                  aria-label="Previous space photograph"
-                  title="Previous photo"
-                >
-                  &#8249;
-                </button>
-
-                <button
-                  type="button"
-                  id="telescope-eyepiece"
-                  class="telescope-eyepiece"
-                  aria-label="Click lens to open full space photograph"
-                  title="Click lens to view full picture"
-                >
-                  <img
-                    class="eyepiece-photo is-active"
-                    data-target-idx="0"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg?width=1000"
-                    alt="M42 Orion Nebula captured by Hubble Space Telescope"
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <img
-                    class="eyepiece-photo"
-                    data-target-idx="1"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg?width=1000"
-                    alt="Pillars of Creation in the Eagle Nebula captured by Hubble"
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <img
-                    class="eyepiece-photo"
-                    data-target-idx="2"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/NGC7293_(2004).jpg?width=1000"
-                    alt="Helix Nebula NGC 7293 captured by Hubble Space Telescope"
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <img
-                    class="eyepiece-photo"
-                    data-target-idx="3"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Black_hole_-_Messier_87_crop_max_res.jpg?width=1000"
-                    alt="Supermassive black hole M87* captured by the Event Horizon Telescope"
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <img
-                    class="eyepiece-photo"
-                    data-target-idx="4"
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Crab_Nebula.jpg?width=1000"
-                    alt="M1 Crab Nebula supernova remnant captured by Hubble"
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <span class="eyepiece-vignette"></span>
-                  <span id="eyepiece-bezel" class="eyepiece-bezel"></span>
-                  <span class="eyepiece-reticle"></span>
-                  <span class="eyepiece-glint"></span>
-                </button>
-
-                <button
-                  type="button"
-                  id="telescope-next"
-                  class="scope-arrow-btn"
-                  aria-label="Next space photograph"
-                  title="Next photo"
-                >
-                  &#8250;
-                </button>
-              </div>
-
-              <div class="telemetry-readout" aria-live="polite">
-                <span id="telescope-target" class="telemetry-target">Orion Nebula M42</span>
-                <span id="telescope-detail" class="telemetry-detail">Hubble | 1,344 ly</span>
-              </div>
-            </section>
-
-            <section id="cyber-facts-device" class="device-card cyber-device" aria-label="Space facts terminal">
-              <div class="device-header">
-                <span class="device-title-group">
-                  <span class="flank-dot dot-cyber" aria-hidden="true"></span>
-                  <span>space intel i like</span>
-                </span>
-              </div>
-
-              <div class="cyber-terminal" id="cyber-terminal">
-                <div class="cyber-topbar">
-                  <span class="cyber-prompt">&gt; LOG: COSMOS</span>
-                </div>
-
-                <div class="cyber-screen" aria-live="polite">
-                  <span id="cyber-status" class="cyber-status">[DECRYPTED]</span>
-                  <p class="cyber-fact-line">
-                    <span id="cyber-fact-text" class="cyber-fact-text"></span><span class="cyber-cursor" aria-hidden="true">_</span>
-                  </p>
-                </div>
-
-                <div class="cyber-controls">
-                  <button type="button" id="cyber-prev" class="cyber-btn" aria-label="Previous space fact">
-                    &lt;
-                  </button>
-                  <button type="button" id="cyber-next" class="cyber-btn cyber-btn-primary" aria-label="Decrypt next space fact">
-                    &gt;
-                  </button>
-                </div>
-              </div>
-            </section>
-          </aside>
+          <!-- Bottom-Right Scroll Cue -->
+          <button
+            type="button"
+            id="scroll-cue"
+            class="hero-peripheral scroll-cue"
+            aria-label="Scroll to next section"
+          >
+            <span class="scroll-cue-label">scroll</span>
+            <span class="scroll-cue-line" aria-hidden="true"></span>
+          </button>
         </div>
 
         <section id="about">
@@ -816,6 +701,124 @@
       </div>
     </main>
 
+    <!-- Telescope Viewfinder Modal -->
+    <div
+      id="telescope-modal"
+      class="telescope-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Telescope Viewfinder"
+      aria-hidden="true"
+    >
+      <button
+        type="button"
+        id="telescope-modal-close"
+        class="telescope-modal-close"
+        aria-label="Close Telescope Viewfinder"
+      >
+        &times;
+      </button>
+
+      <div class="telescope-viewfinder-panel">
+        <div class="telescope-optical-stage">
+          <div id="telescope-frame" class="telescope-frame-canvas">
+            <!-- Sharp, full-brightness clipped focus circle -->
+            <div id="telescope-sharp-layer" class="telescope-sharp-layer">
+              <img
+                class="telescope-slide telescope-sharp-img is-active"
+                data-target-idx="0"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg?width=1000"
+                alt="Pillars of Creation in the Eagle Nebula captured by Hubble"
+                loading="eager"
+                decoding="async"
+                draggable="false"
+              />
+              <img
+                class="telescope-slide telescope-sharp-img"
+                data-target-idx="1"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Black_hole_-_Messier_87_crop_max_res.jpg?width=1000"
+                alt="Supermassive black hole M87* captured by the Event Horizon Telescope"
+                loading="eager"
+                decoding="async"
+                draggable="false"
+              />
+              <img
+                class="telescope-slide telescope-sharp-img"
+                data-target-idx="2"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg?width=1000"
+                alt="M42 Orion Nebula captured by Hubble Space Telescope"
+                loading="eager"
+                decoding="async"
+                draggable="false"
+              />
+              <img
+                class="telescope-slide telescope-sharp-img"
+                data-target-idx="3"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/NGC7293_(2004).jpg?width=1000"
+                alt="Helix Nebula NGC 7293 captured by Hubble Space Telescope"
+                loading="eager"
+                decoding="async"
+                draggable="false"
+              />
+              <img
+                class="telescope-slide telescope-sharp-img"
+                data-target-idx="4"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Crab_Nebula.jpg?width=1000"
+                alt="M1 Crab Nebula supernova remnant captured by Hubble"
+                loading="eager"
+                decoding="async"
+                draggable="false"
+              />
+            </div>
+
+            <!-- Moveable SVG Reticle & Crosshair Ring -->
+            <div id="telescope-reticle-overlay" class="telescope-reticle-overlay" aria-hidden="true">
+              <svg
+                class="telescope-reticle-svg"
+                viewBox="0 0 244 244"
+                fill="none"
+              >
+                <circle cx="122" cy="122" r="114" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1" />
+                <circle cx="122" cy="122" r="100" stroke="rgba(224, 242, 254, 0.34)" stroke-width="1" />
+                <g id="telescope-degree-ticks" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1"></g>
+                <line x1="4" y1="122" x2="108" y2="122" stroke="rgba(255, 255, 255, 0.22)" stroke-width="1" />
+                <line x1="136" y1="122" x2="240" y2="122" stroke="rgba(255, 255, 255, 0.22)" stroke-width="1" />
+                <line x1="122" y1="4" x2="122" y2="108" stroke="rgba(255, 255, 255, 0.22)" stroke-width="1" />
+                <line x1="122" y1="136" x2="122" y2="240" stroke="rgba(255, 255, 255, 0.22)" stroke-width="1" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="telescope-footer-bar">
+            <button
+              type="button"
+              id="telescope-prev"
+              class="viewfinder-arrow-btn viewfinder-prev"
+              aria-label="Previous space object"
+              title="Previous object"
+            >
+              &lsaquo;
+            </button>
+
+            <div class="telescope-info" aria-live="polite">
+              <h2 id="telescope-target" class="telescope-title">Pillars of Creation M16</h2>
+              <p id="telescope-detail" class="telescope-meta">Hubble WFC3 | 6,500 ly</p>
+            </div>
+
+            <button
+              type="button"
+              id="telescope-next"
+              class="viewfinder-arrow-btn viewfinder-next"
+              aria-label="Next space object"
+              title="Next object"
+            >
+              &rsaquo;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Image Lightbox Modal -->
     <div id="image-modal" class="modal">
       <span class="close-modal">&times;</span>
@@ -922,6 +925,10 @@
           (currentActive && currentActive.id === targetId)
         ) {
           return;
+        }
+
+        if (typeof window.closeTelescopeModal === "function") {
+          window.closeTelescopeModal({ restoreFocus: false });
         }
 
         const nextIndex = navTabs.indexOf(targetTab);
@@ -1059,24 +1066,13 @@
         });
       });
 
-      // Hero Title Simple Fade-In + Ongoing Aurora Color Wave Setup
+      // Hero Title & Peripheral Editorial Fade-In
       const heroTitle = document.querySelector(".hero-title");
-      const heroFlanks = document.querySelectorAll(".hero-flank");
+      const heroPeripherals = document.querySelectorAll(".hero-peripheral");
       if (heroTitle) {
-        const titleText = heroTitle.textContent.trim();
-        heroTitle.textContent = "";
-        Array.from(titleText).forEach((char, idx) => {
-          const span = document.createElement("span");
-          span.className = "hero-char";
-          span.setAttribute("aria-hidden", "true");
-          span.style.setProperty("--char-delay", `${idx * 42}ms`);
-          span.textContent = char;
-          heroTitle.appendChild(span);
-        });
-
         const revealHeroElements = () => {
           heroTitle.classList.add("is-revealed");
-          heroFlanks.forEach((flank) => flank.classList.add("is-revealed"));
+          heroPeripherals.forEach((el) => el.classList.add("is-revealed"));
         };
 
         if (document.readyState === "complete") {
@@ -1088,49 +1084,160 @@
         }
       }
 
-      // Wide-Screen Left-Side Devices (Observatory Radar & Real-Photo Telescope)
-      const radarTrigger = document.getElementById("radar-trigger");
-      const telemetryTarget = document.getElementById("telemetry-target");
-      const telemetryDetail = document.getElementById("telemetry-detail");
-
-      function fireMeteorShower() {
-        if (typeof window.launchShootingStar !== "function") return;
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        [0, 140, 290].forEach((delay, idx) => {
-          setTimeout(() => {
-            window.launchShootingStar(
-              w * (0.14 + idx * 0.24 + Math.random() * 0.1),
-              h * (0.12 + Math.random() * 0.22)
-            );
-          }, delay);
+      // Prevent background shooting stars when clicking inside peripheral UI or viewfinder modal
+      document
+        .querySelectorAll(".hero-peripheral, .telescope-modal")
+        .forEach((el) => {
+          el.addEventListener("click", (e) => e.stopPropagation());
         });
-        if (radarTrigger) {
-          radarTrigger.classList.remove("is-pinging");
-          void radarTrigger.offsetWidth;
-          radarTrigger.classList.add("is-pinging");
-        }
-        setTelemetry("meteor burst", "shooting stars launched");
-      }
-
-      let telemetryTimer = null;
-      function setTelemetry(target, detail) {
-        if (!telemetryTarget || !telemetryDetail) return;
-        telemetryTarget.textContent = target;
-        telemetryDetail.textContent = detail;
-        clearTimeout(telemetryTimer);
-        telemetryTimer = setTimeout(() => {
-          telemetryTarget.textContent = "Earth orbit";
-          telemetryDetail.textContent = 'currently working on an arduino project';
-        }, 4200);
-      }
-
-      if (radarTrigger) {
-        radarTrigger.addEventListener("click", fireMeteorShower);
-      }
 
       const heroEl = document.getElementById("hero");
+      const orbitStage = document.getElementById("orbit-stage");
       const planetTooltip = document.getElementById("planet-tooltip");
+
+      // Interactive 3D Orbit Pointer Drag Rotation with Smooth Damping & Inertia
+      if (heroEl && orbitStage) {
+        let targetRx = 0;
+        let targetRy = 0;
+        let currentRx = 0;
+        let currentRy = 0;
+        let velRx = 0;
+        let velRy = 0;
+        let isDraggingOrbit = false;
+        let startX = 0;
+        let startY = 0;
+        let lastX = 0;
+        let lastY = 0;
+        let dragMovedDist = 0;
+        let suppressNextClick = false;
+        let orbitRaf = null;
+
+        const applyOrbitRotation = () => {
+          orbitStage.style.setProperty("--orbit-rx", `${currentRx.toFixed(3)}deg`);
+          orbitStage.style.setProperty("--orbit-ry", `${currentRy.toFixed(3)}deg`);
+        };
+
+        const tickOrbitRotation = () => {
+          if (!isDraggingOrbit) {
+            if (Math.abs(velRx) > 0.015 || Math.abs(velRy) > 0.015) {
+              targetRx += velRx;
+              targetRy += velRy;
+              velRx *= 0.92;
+              velRy *= 0.92;
+            } else {
+              velRx = 0;
+              velRy = 0;
+            }
+          }
+
+          const diffRx = targetRx - currentRx;
+          const diffRy = targetRy - currentRy;
+          currentRx += diffRx * 0.14;
+          currentRy += diffRy * 0.14;
+          applyOrbitRotation();
+
+          if (
+            isDraggingOrbit ||
+            Math.abs(velRx) > 0.015 ||
+            Math.abs(velRy) > 0.015 ||
+            Math.abs(diffRx) > 0.015 ||
+            Math.abs(diffRy) > 0.015
+          ) {
+            orbitRaf = requestAnimationFrame(tickOrbitRotation);
+          } else {
+            currentRx = targetRx;
+            currentRy = targetRy;
+            applyOrbitRotation();
+            orbitRaf = null;
+          }
+        };
+
+        const ensureOrbitLoop = () => {
+          if (reducedMotionQuery.matches) {
+            currentRx = targetRx;
+            currentRy = targetRy;
+            applyOrbitRotation();
+            return;
+          }
+          if (!orbitRaf) {
+            orbitRaf = requestAnimationFrame(tickOrbitRotation);
+          }
+        };
+
+        heroEl.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          if (
+            e.target.closest(
+              ".hero-peripheral, .telescope-modal, .modal"
+            )
+          ) {
+            return;
+          }
+
+          isDraggingOrbit = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          dragMovedDist = 0;
+          velRx = 0;
+          velRy = 0;
+          suppressNextClick = false;
+          document.body.classList.add("is-orbit-dragging");
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          if (!isDraggingOrbit) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+
+          dragMovedDist = Math.max(
+            dragMovedDist,
+            Math.hypot(e.clientX - startX, e.clientY - startY)
+          );
+
+          const sensitivity = 0.32;
+          targetRy += dx * sensitivity;
+          targetRx -= dy * sensitivity;
+          velRy = dx * sensitivity;
+          velRx = -dy * sensitivity;
+
+          ensureOrbitLoop();
+        });
+
+        const finishOrbitDrag = () => {
+          if (!isDraggingOrbit) return;
+          isDraggingOrbit = false;
+          document.body.classList.remove("is-orbit-dragging");
+
+          if (dragMovedDist >= 5) {
+            suppressNextClick = true;
+            setTimeout(() => {
+              suppressNextClick = false;
+            }, 0);
+            ensureOrbitLoop();
+          }
+        };
+
+        window.addEventListener("pointerup", finishOrbitDrag);
+        window.addEventListener("pointercancel", finishOrbitDrag);
+
+        // Guard planet links and background clicks when a drag occurred (>= 5px)
+        heroEl.addEventListener(
+          "click",
+          (e) => {
+            if (suppressNextClick) {
+              suppressNextClick = false;
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          },
+          true
+        );
+      }
+
       let activeTooltipPlanet = null;
       let tooltipRaf = null;
 
@@ -1151,9 +1258,7 @@
       document.querySelectorAll(".orbit-planet").forEach((planet) => {
         const label = planet.querySelector(".planet-label")?.textContent?.trim();
         if (!label) return;
-        const [name, detail] = label.split("·").map((s) => s.trim());
         const show = () => {
-          setTelemetry(`${name}`, detail || "orbital body");
           if (!planetTooltip) return;
           activeTooltipPlanet = planet;
           planetTooltip.textContent = label;
@@ -1176,49 +1281,215 @@
         planet.addEventListener("blur", hide);
       });
 
-      const nodeDetails = {
-        photography: "moments through my lens",
-        projects: "stuff i built",
-        sketch: "under development",
-        "star canvas": "paint your own constellation!",
-      };
-      constellationNodes.forEach((node) => {
-        const label = node.querySelector(".node-label")?.textContent?.trim();
-        if (!label) return;
-        const show = () =>
-          setTelemetry(`portal: ${label}`, nodeDetails[label] || "explore");
-        node.addEventListener("mouseenter", show);
-        node.addEventListener("focus", show);
-      });
-
-      // Wide-Screen Top-Right Simple Circular Telescope (Left/Right Arrows + Click to Open Full Image)
-      const telescopeEyepiece = document.getElementById("telescope-eyepiece");
+      // Telescope Viewfinder Modal with Bounded Moveable Focus Lens
+      const telescopeTrigger = document.getElementById("telescope-trigger");
+      const telescopeModal = document.getElementById("telescope-modal");
+      const telescopeModalClose = document.getElementById("telescope-modal-close");
+      const telescopePanel = document.querySelector(".telescope-viewfinder-panel");
+      const telescopeFrame = document.getElementById("telescope-frame");
       const telescopePrevBtn = document.getElementById("telescope-prev");
       const telescopeNextBtn = document.getElementById("telescope-next");
-      const telescopeDevice = document.querySelector(".telescope-device");
-      const eyepieceSlides = Array.from(
-        document.querySelectorAll("#telescope-eyepiece .eyepiece-photo")
+      const sharpSlides = Array.from(
+        document.querySelectorAll("#telescope-frame .telescope-sharp-img")
       );
-      const eyepieceBezel = document.getElementById("eyepiece-bezel");
       const telescopeTarget = document.getElementById("telescope-target");
       const telescopeDetail = document.getElementById("telescope-detail");
+      const telescopeTicksGroup = document.getElementById("telescope-degree-ticks");
+
+      // Populate fine degree ticks around the SVG reticle ring (center 122, 122; r = 100..114)
+      if (telescopeTicksGroup) {
+        const svgNS = "http://www.w3.org/2000/svg";
+        for (let deg = 0; deg < 360; deg += 10) {
+          const rad = (deg * Math.PI) / 180;
+          const isMajor = deg % 30 === 0;
+          const r1 = 106;
+          const r2 = isMajor ? 114 : 110;
+          const tick = document.createElementNS(svgNS, "line");
+          tick.setAttribute("x1", (122 + Math.cos(rad) * r1).toFixed(2));
+          tick.setAttribute("y1", (122 + Math.sin(rad) * r1).toFixed(2));
+          tick.setAttribute("x2", (122 + Math.cos(rad) * r2).toFixed(2));
+          tick.setAttribute("y2", (122 + Math.sin(rad) * r2).toFixed(2));
+          if (isMajor) {
+            tick.setAttribute("stroke", "rgba(255, 255, 255, 0.34)");
+          }
+          telescopeTicksGroup.appendChild(tick);
+        }
+      }
+
+      let lensX = 0;
+      let lensY = 0;
+      let isDraggingLens = false;
+      let grabOffsetX = 0;
+      let grabOffsetY = 0;
+
+      function getLensRadius() {
+        if (!telescopeFrame) return 100;
+        const val = parseFloat(
+          getComputedStyle(telescopeFrame).getPropertyValue("--lens-r")
+        );
+        return Number.isFinite(val) && val > 0 ? val : 100;
+      }
+
+      function applyLensPosition(x, y) {
+        if (!telescopeFrame) return;
+        lensX = x;
+        lensY = y;
+        telescopeFrame.style.setProperty("--lens-x", `${x.toFixed(2)}px`);
+        telescopeFrame.style.setProperty("--lens-y", `${y.toFixed(2)}px`);
+      }
+
+      function clampAndSetLens(rawX, rawY) {
+        if (!telescopeFrame) return;
+        const rect = telescopeFrame.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const r = getLensRadius();
+        const x = Math.max(r, Math.min(rect.width - r, rawX));
+        const y = Math.max(r, Math.min(rect.height - r, rawY));
+        applyLensPosition(x, y);
+      }
+
+      function centerLens({ smooth = false } = {}) {
+        if (!telescopeFrame) return;
+        const rect = telescopeFrame.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+
+        if (smooth && !reducedMotionQuery.matches) {
+          telescopeFrame.classList.add("is-resetting");
+        } else {
+          telescopeFrame.classList.remove("is-resetting");
+        }
+
+        const r = getLensRadius();
+        const cx = Math.max(r, Math.min(rect.width - r, rect.width / 2));
+        const cy = Math.max(r, Math.min(rect.height - r, rect.height / 2));
+        applyLensPosition(cx, cy);
+      }
+
+      function openTelescopeModal() {
+        if (!telescopeModal) return;
+        telescopeModal.classList.add("is-open");
+        telescopeModal.setAttribute("aria-hidden", "false");
+        requestAnimationFrame(() => centerLens({ smooth: false }));
+        if (telescopeTrigger) {
+          telescopeTrigger.setAttribute("aria-expanded", "true");
+        }
+        if (telescopeModalClose) {
+          telescopeModalClose.focus({ preventScroll: true });
+        }
+      }
+
+      function closeTelescopeModal({ restoreFocus = true } = {}) {
+        if (!telescopeModal) return;
+        const wasOpen = telescopeModal.classList.contains("is-open");
+        isDraggingLens = false;
+        if (telescopeFrame) telescopeFrame.classList.remove("is-dragging");
+        telescopeModal.classList.remove("is-open");
+        telescopeModal.setAttribute("aria-hidden", "true");
+        if (telescopeTrigger) {
+          telescopeTrigger.setAttribute("aria-expanded", "false");
+          if (wasOpen && restoreFocus) {
+            telescopeTrigger.focus({ preventScroll: true });
+          }
+        }
+      }
+      window.closeTelescopeModal = closeTelescopeModal;
+
+      if (telescopeTrigger) {
+        telescopeTrigger.addEventListener("click", () => {
+          if (telescopeModal && telescopeModal.classList.contains("is-open")) {
+            closeTelescopeModal();
+          } else {
+            openTelescopeModal();
+          }
+        });
+      }
+
+      if (telescopeModalClose) {
+        telescopeModalClose.addEventListener("click", () => closeTelescopeModal());
+      }
+
+      if (telescopeModal) {
+        telescopeModal.addEventListener("click", (e) => {
+          if (
+            telescopePanel &&
+            !telescopePanel.contains(e.target) &&
+            e.target !== telescopeModalClose
+          ) {
+            closeTelescopeModal();
+          }
+        });
+      }
+
+      if (telescopeFrame) {
+        telescopeFrame.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          e.preventDefault();
+          telescopeFrame.classList.remove("is-resetting");
+          telescopeFrame.classList.add("is-dragging");
+          isDraggingLens = true;
+
+          const rect = telescopeFrame.getBoundingClientRect();
+          const localX = e.clientX - rect.left;
+          const localY = e.clientY - rect.top;
+          const r = getLensRadius();
+          const distFromCenter = Math.hypot(localX - lensX, localY - lensY);
+
+          if (distFromCenter <= r) {
+            grabOffsetX = lensX - localX;
+            grabOffsetY = lensY - localY;
+          } else {
+            grabOffsetX = 0;
+            grabOffsetY = 0;
+            clampAndSetLens(localX, localY);
+          }
+
+          if (typeof telescopeFrame.setPointerCapture === "function") {
+            try {
+              telescopeFrame.setPointerCapture(e.pointerId);
+            } catch (_) {}
+          }
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          if (!isDraggingLens) return;
+          const rect = telescopeFrame.getBoundingClientRect();
+          const rawX = e.clientX - rect.left + grabOffsetX;
+          const rawY = e.clientY - rect.top + grabOffsetY;
+          clampAndSetLens(rawX, rawY);
+        });
+
+        const stopLensDrag = () => {
+          if (!isDraggingLens) return;
+          isDraggingLens = false;
+          telescopeFrame.classList.remove("is-dragging");
+        };
+
+        window.addEventListener("pointerup", stopLensDrag);
+        window.addEventListener("pointercancel", stopLensDrag);
+
+        window.addEventListener("resize", () => {
+          if (telescopeModal && telescopeModal.classList.contains("is-open")) {
+            clampAndSetLens(lensX, lensY);
+          }
+        });
+      }
 
       const deepSkyTargets = [
-        {
-          name: "Orion Nebula M42",
-          detail: "Hubble | 1,344 ly",
-        },
         {
           name: "Pillars of Creation M16",
           detail: "Hubble WFC3 | 6,500 ly",
         },
         {
-          name: "Helix Nebula NGC 7293",
-          detail: "Hubble | 650 ly",
-        },
-        {
           name: "Black Hole M87*",
           detail: "Event Horizon Telescope | 55M ly",
+        },
+        {
+          name: "Orion Nebula M42",
+          detail: "Hubble | 1,344 ly",
+        },
+        {
+          name: "Helix Nebula NGC 7293",
+          detail: "Hubble | 650 ly",
         },
         {
           name: "Crab Nebula M1",
@@ -1228,10 +1499,9 @@
 
       let targetIdx = 0;
       let pendingIdx = 0;
-      let bezelRotation = 0;
 
       // Pre-decode all pre-mounted slides so swap is instantaneous
-      eyepieceSlides.forEach((img) => {
+      sharpSlides.forEach((img) => {
         if (typeof img.decode === "function") {
           img.decode().catch(() => {});
         }
@@ -1239,34 +1509,30 @@
 
       function activateTelescopeSlide(idx) {
         const next = deepSkyTargets[idx];
-        eyepieceSlides.forEach((img, i) => {
+        sharpSlides.forEach((img, i) => {
           img.classList.toggle("is-active", i === idx);
         });
         telescopeTarget.textContent = next.name;
         telescopeDetail.textContent = next.detail;
+        centerLens({ smooth: true });
       }
 
       function slewTelescope(step = 1) {
-        if (eyepieceSlides.length === 0 || !telescopeTarget || !telescopeDetail) {
+        if (sharpSlides.length === 0 || !telescopeTarget || !telescopeDetail) {
           return;
         }
         const total = deepSkyTargets.length;
         const chosenIdx = ((pendingIdx + step) % total + total) % total;
         pendingIdx = chosenIdx;
-        bezelRotation += step * 72;
 
-        if (eyepieceBezel) {
-          eyepieceBezel.style.transform = `rotate(${bezelRotation}deg)`;
-        }
-
-        const nextImg = eyepieceSlides[chosenIdx];
+        const nextImg = sharpSlides[chosenIdx];
         if (nextImg.complete && nextImg.naturalWidth > 0) {
           targetIdx = chosenIdx;
           activateTelescopeSlide(chosenIdx);
           return;
         }
 
-        telescopeDetail.textContent = "slewing to target...";
+        telescopeDetail.textContent = "Loading photograph...";
         const finishSlew = () => {
           if (pendingIdx !== chosenIdx) return;
           targetIdx = chosenIdx;
@@ -1284,150 +1550,22 @@
         telescopeNextBtn.addEventListener("click", () => slewTelescope(1));
       }
 
-      if (telescopeDevice) {
-        telescopeDevice.addEventListener("keydown", (e) => {
-          if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            slewTelescope(-1);
-          } else if (e.key === "ArrowRight") {
-            e.preventDefault();
-            slewTelescope(1);
-          }
-        });
-      }
-
-      if (telescopeEyepiece) {
-        telescopeEyepiece.addEventListener("click", () => {
-          const activeImg = eyepieceSlides[targetIdx];
-          const targetInfo = deepSkyTargets[targetIdx];
-          if (!activeImg || !targetInfo || typeof window.openImageModal !== "function") {
-            return;
-          }
-          window.openImageModal({
-            src: activeImg.src,
-            alt: activeImg.alt,
-            caption: `${targetInfo.name} — ${targetInfo.detail}`,
-          });
-        });
-      }
-
-      // ================================================================
-      // SPACE INTEL TERMINAL — ADD OR EDIT YOUR OWN SPACE FACTS BELOW!
-      // ================================================================
-      const spaceFacts = [
-        "if you were to fall into a black hole, a person watching you would see you slow down & frozen near the event horizon, turning red then quickly fading away.",
-        "if you manage to orbit near a supermassive black hole for a few hours, you could return to Earth thousands of years in the future.",
-        "if you were to travel back in time & manage to change any past event, your actions would branch off into a brand new parallel universe, leaving your original reality intact.",
-        "according to physics, the big bang should have created equal amounts of matter and antimatter (which would have completely annihilated each other). But, how did a tiny fraction of regular matter survive to build the entire visible universe?",
-        "are you aware of dark matter? it makes up about 27% of the universe but we can't see or detect it since it does not emit or absorb light! we only know it's there because of its gravitational effects on visible matter.",
-      ];
-
-      const cyberTerminal = document.getElementById("cyber-terminal");
-      const cyberFactText = document.getElementById("cyber-fact-text");
-      const cyberStatus = document.getElementById("cyber-status");
-      const cyberPrevBtn = document.getElementById("cyber-prev");
-      const cyberNextBtn = document.getElementById("cyber-next");
-
-      const cyberGlyphs = "01#%&*+/<>[]^~";
-      let factIdx = 0;
-      let decryptTimer = null;
-      let factCycleTimer = null;
-      let isHoveringCyber = false;
-
-      function renderCyberFact(idx) {
-        if (!cyberFactText || spaceFacts.length === 0) return;
-        clearInterval(decryptTimer);
-
-        const targetText = spaceFacts[idx];
-
-        if (reducedMotionQuery.matches) {
-          cyberFactText.textContent = targetText;
-          if (cyberStatus) {
-            cyberStatus.textContent = `[${String(idx + 1).padStart(2, "0")}]`;
-            cyberStatus.classList.remove("is-decrypting");
-          }
-          return;
+      document.addEventListener("keydown", (e) => {
+        if (!telescopeModal || !telescopeModal.classList.contains("is-open")) return;
+        if (e.key === "Escape") {
+          closeTelescopeModal();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          slewTelescope(-1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          slewTelescope(1);
         }
+      });
 
-        if (cyberStatus) {
-          cyberStatus.textContent = "[DECRYPTING_STREAM]";
-          cyberStatus.classList.add("is-decrypting");
-        }
-
-        let revealed = 0;
-        const stepSize = Math.max(1, Math.ceil(targetText.length / 26));
-        decryptTimer = setInterval(() => {
-          let out = "";
-          for (let i = 0; i < targetText.length; i++) {
-            const ch = targetText[i];
-            if (i < revealed || ch === " ") {
-              out += ch;
-            } else if (i < revealed + 7) {
-              out += cyberGlyphs[Math.floor(Math.random() * cyberGlyphs.length)];
-            } else {
-              out += "·";
-            }
-          }
-          cyberFactText.textContent = out;
-          revealed += stepSize;
-
-          if (revealed > targetText.length) {
-            clearInterval(decryptTimer);
-            cyberFactText.textContent = targetText;
-            if (cyberStatus) {
-              cyberStatus.textContent = `[${String(idx + 1).padStart(2, "0")}]`;
-              cyberStatus.classList.remove("is-decrypting");
-            }
-          }
-        }, 28);
-      }
-
-      function stepCyberFact(delta) {
-        if (spaceFacts.length === 0) return;
-        factIdx = ((factIdx + delta) % spaceFacts.length + spaceFacts.length) % spaceFacts.length;
-        renderCyberFact(factIdx);
-      }
-
-      function restartFactCycle() {
-        clearInterval(factCycleTimer);
-        if (isHoveringCyber || reducedMotionQuery.matches || spaceFacts.length <= 1) return;
-        factCycleTimer = setInterval(() => {
-          if (!isHoveringCyber) stepCyberFact(1);
-        }, 5000);
-      }
-
-      if (cyberPrevBtn) {
-        cyberPrevBtn.addEventListener("click", () => {
-          stepCyberFact(-1);
-          restartFactCycle();
-        });
-      }
-
-      if (cyberNextBtn) {
-        cyberNextBtn.addEventListener("click", () => {
-          stepCyberFact(1);
-          restartFactCycle();
-        });
-      }
-
-      if (cyberTerminal) {
-        cyberTerminal.addEventListener("mouseenter", () => {
-          isHoveringCyber = true;
-          clearInterval(factCycleTimer);
-        });
-        cyberTerminal.addEventListener("mouseleave", () => {
-          isHoveringCyber = false;
-          restartFactCycle();
-        });
-      }
-
-      renderCyberFact(0);
-      restartFactCycle();
-
-      // Wide-Screen Left-Side Web Audio API Space Synthesizer & Visualizer
+      // Web Audio API Ambient Space Synthesizer
       const audioDevice = document.getElementById("audio-device");
       const audioDial = document.getElementById("audio-dial");
-      const audioCanvas = document.getElementById("audio-visualizer");
       const audioVolume = document.getElementById("audio-volume");
       const presetButtons = Array.from(
         document.querySelectorAll(".audio-preset-btn")
@@ -1456,14 +1594,12 @@
 
       let audioCtx = null;
       let masterGain = null;
-      let analyser = null;
       let presetFilter = null;
       let noiseGainNode = null;
       let activeOscs = [];
       let chimeTimer = null;
       let isAudioPlaying = false;
       let currentPreset = "nebula";
-      let visualizerRaf = null;
 
       function ensureAudioGraph() {
         if (audioCtx) return true;
@@ -1473,10 +1609,6 @@
         audioCtx = new AudioCtx();
         masterGain = audioCtx.createGain();
         masterGain.gain.value = 0;
-
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 64;
-        analyser.smoothingTimeConstant = 0.85;
 
         presetFilter = audioCtx.createBiquadFilter();
         presetFilter.type = "lowpass";
@@ -1514,8 +1646,7 @@
         noiseSource.start();
 
         presetFilter.connect(masterGain);
-        masterGain.connect(analyser);
-        analyser.connect(audioCtx.destination);
+        masterGain.connect(audioCtx.destination);
         return true;
       }
 
@@ -1582,59 +1713,8 @@
         if (audioDial) {
           audioDial.setAttribute("aria-pressed", String(isAudioPlaying));
           audioDial.title = isAudioPlaying
-            ? "Click to pause space audio"
-            : "Click to play space audio";
-        }
-      }
-
-      function drawAudioVisualizer() {
-        if (!audioCanvas) return;
-        const vctx = audioCanvas.getContext("2d");
-        const w = audioCanvas.width;
-        const h = audioCanvas.height;
-        const cx = w / 2;
-        const cy = h / 2;
-        vctx.clearRect(0, 0, w, h);
-
-        let avg = 0;
-        const bars = 28;
-        let data = null;
-
-        if (isAudioPlaying && analyser) {
-          data = new Uint8Array(analyser.frequencyBinCount);
-          analyser.getByteFrequencyData(data);
-          for (let i = 0; i < data.length; i++) avg += data[i];
-          avg = avg / data.length / 255;
-        }
-
-        const baseR = w * 0.27 + avg * 9;
-        vctx.beginPath();
-        vctx.arc(cx, cy, baseR, 0, Math.PI * 2);
-        vctx.strokeStyle = isAudioPlaying
-          ? `rgba(196, 181, 253, ${0.42 + avg * 0.45})`
-          : "rgba(142, 187, 255, 0.24)";
-        vctx.lineWidth = 1.4;
-        vctx.stroke();
-
-        for (let i = 0; i < bars; i++) {
-          const angle = (i / bars) * Math.PI * 2 - Math.PI / 2;
-          const amp = data ? data[i % data.length] / 255 : 0.08;
-          const len = isAudioPlaying ? 4 + amp * 20 : 4;
-          const r1 = baseR + 5;
-          const r2 = r1 + len;
-          vctx.beginPath();
-          vctx.moveTo(cx + Math.cos(angle) * r1, cy + Math.sin(angle) * r1);
-          vctx.lineTo(cx + Math.cos(angle) * r2, cy + Math.sin(angle) * r2);
-          vctx.strokeStyle = isAudioPlaying
-            ? `rgba(142, 187, 255, ${0.38 + amp * 0.6})`
-            : "rgba(142, 187, 255, 0.2)";
-          vctx.lineWidth = 1.6;
-          vctx.lineCap = "round";
-          vctx.stroke();
-        }
-
-        if (isAudioPlaying && !reducedMotionQuery.matches) {
-          visualizerRaf = requestAnimationFrame(drawAudioVisualizer);
+            ? "Pause space audio"
+            : "Play space audio";
         }
       }
 
@@ -1646,8 +1726,6 @@
         rebuildPresetVoices();
         masterGain.gain.cancelScheduledValues(now);
         masterGain.gain.setTargetAtTime(vol, now, 0.25);
-        cancelAnimationFrame(visualizerRaf);
-        drawAudioVisualizer();
         updateAudioUI();
       }
 
@@ -1676,8 +1754,6 @@
         clearInterval(chimeTimer);
         masterGain.gain.cancelScheduledValues(now);
         masterGain.gain.setTargetAtTime(0, now, 0.2);
-        cancelAnimationFrame(visualizerRaf);
-        drawAudioVisualizer();
         updateAudioUI();
       }
 
@@ -1720,8 +1796,6 @@
           masterGain.gain.setTargetAtTime(vol, audioCtx.currentTime, 0.08);
         });
       }
-
-      drawAudioVisualizer();
 
       // Autoplay nebula sound immediately on load if permitted; otherwise unlock on first user interaction
       (function initNebulaAutoplay() {
@@ -1793,17 +1867,33 @@
     </script>
     <script>
       // Fades the aurora out dynamically as you scroll down on About Me
-      window.addEventListener("scroll", function () {
+      const scrollCueBtn = document.getElementById("scroll-cue");
+      const aboutSection = document.getElementById("about");
+
+      if (scrollCueBtn && aboutSection) {
+        scrollCueBtn.addEventListener("click", () => {
+          aboutSection.scrollIntoView({
+            behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+            block: "start",
+          });
+        });
+      }
+
+      function updateScrollState() {
+        const scrollPosition = window.scrollY;
         const heroSection = document.getElementById("hero");
-        if (!heroSection) return;
+        if (heroSection) {
+          let fadeCalculation = 1 - scrollPosition / window.innerHeight;
+          if (fadeCalculation < 0) fadeCalculation = 0;
+          heroSection.style.setProperty("--scroll-opacity", fadeCalculation);
+        }
+        if (scrollCueBtn) {
+          scrollCueBtn.classList.toggle("is-scrolled", scrollPosition > 24);
+        }
+      }
 
-        let scrollPosition = window.scrollY;
-        let fadeCalculation = 1 - scrollPosition / window.innerHeight;
-
-        if (fadeCalculation < 0) fadeCalculation = 0;
-
-        heroSection.style.setProperty("--scroll-opacity", fadeCalculation);
-      });
+      window.addEventListener("scroll", updateScrollState, { passive: true });
+      updateScrollState();
 
       // Photography Multi-Column Sliding Gallery
       const photoGrid = document.querySelector(".photography-grid");

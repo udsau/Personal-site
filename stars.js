@@ -84,6 +84,10 @@ if (canvas && ctx) {
         star.oy = 0;
       }
     }
+
+    if (reducedMotion.matches) {
+      drawStars(0);
+    }
   };
 
   const undoCanvasBtn = document.getElementById("undo-canvas-btn");
@@ -157,9 +161,9 @@ if (canvas && ctx) {
 
   function createStars() {
     seed = 999;
-    const count = Math.min(220, Math.floor((width * height) / 6500));
+    const baseCount = Math.min(220, Math.floor((width * height) / 6500));
 
-    stars = Array.from({ length: count }, (_, index) => {
+    stars = Array.from({ length: baseCount }, (_, index) => {
       const bx = predictableRandom() * width;
       const by = predictableRandom() * height;
       return {
@@ -176,6 +180,48 @@ if (canvas && ctx) {
         twinkleSpeed: predictableRandom() * 2 + 0.8,
       };
     });
+
+    // Deterministic empty-space fill pass so detailed constellations can be drawn anywhere
+    const cellSize = Math.max(58, Math.min(70, Math.round(Math.min(width, height) / 11)));
+    const cols = Math.max(6, Math.floor((width - 28) / cellSize));
+    const rows = Math.max(6, Math.floor((height - 28) / cellSize));
+    const padX = (width - cols * cellSize) / 2;
+    const padY = (height - rows * cellSize) / 2;
+    const minDistSq = (cellSize * 0.56) ** 2;
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const bx = padX + (c + 0.18 + predictableRandom() * 0.64) * cellSize;
+        const by = padY + (r + 0.18 + predictableRandom() * 0.64) * cellSize;
+
+        let hasNearbyStar = false;
+        for (let i = 0; i < stars.length; i++) {
+          const dx = stars[i].baseX - bx;
+          const dy = stars[i].baseY - by;
+          if (dx * dx + dy * dy < minDistSq) {
+            hasNearbyStar = true;
+            break;
+          }
+        }
+
+        if (!hasNearbyStar) {
+          stars.push({
+            id: stars.length,
+            baseX: bx,
+            baseY: by,
+            x: bx,
+            y: by,
+            ox: 0,
+            oy: 0,
+            radius: predictableRandom() * 1.15 + 0.5,
+            speed: predictableRandom() * 4 + 1,
+            phase: predictableRandom() * Math.PI * 2,
+            twinkleSpeed: predictableRandom() * 2 + 0.8,
+            canvasOnly: true,
+          });
+        }
+      }
+    }
   }
 
   function resizeCanvas() {
@@ -256,6 +302,7 @@ if (canvas && ctx) {
     const cursorRadius = 150;
 
     for (const star of stars) {
+      if (star.canvasOnly && !isEditMode) continue;
       let proximity = 0;
 
       if (!reducedMotion.matches) {
@@ -637,7 +684,7 @@ if (canvas && ctx) {
       return;
     }
 
-    // Ignore clicks on the top navbar or bottom canvas toolbar
+    // Ignore clicks on the top navbar or canvas toolbar
     if (
       event.target.closest(".top-navbar") ||
       event.target.closest(".canvas-hud")
@@ -646,7 +693,7 @@ if (canvas && ctx) {
     }
 
     let clickedStar = null;
-    let closestDist = 30;
+    let closestDist = 26;
 
     for (const star of stars) {
       const dx = star.x - event.clientX;
