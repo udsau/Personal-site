@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./stylenoai.css?v=105" />
+    <link rel="stylesheet" href="./stylenoai.css?v=106" />
   </head>
 
   <body class="on-home">
@@ -204,7 +204,7 @@
 
           <!-- Center Greeting & Constellation Shortcuts -->
           <div class="hero-core">
-            <h1 class="hero-title" aria-label="Hey, I'm Udita :)">Hey, I'm Udita :)</h1>
+            <h1 class="hero-title" aria-label="Hey, I'm Udita :)">Hey, I’m Udita :)</h1>
             <div class="hero-constellation" aria-label="Explore sections">
               <svg
                 class="constellation-web"
@@ -1068,10 +1068,12 @@
 
       // Hero Title & Peripheral Editorial Fade-In
       const heroTitle = document.querySelector(".hero-title");
+      const heroSubtitle = document.querySelector(".hero-subtitle");
       const heroPeripherals = document.querySelectorAll(".hero-peripheral");
       if (heroTitle) {
         const revealHeroElements = () => {
           heroTitle.classList.add("is-revealed");
+          if (heroSubtitle) heroSubtitle.classList.add("is-revealed");
           heroPeripherals.forEach((el) => el.classList.add("is-revealed"));
         };
 
