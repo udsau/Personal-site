@@ -1437,7 +1437,7 @@
           !(activeSlide.complete && activeSlide.naturalWidth > 0)
         ) {
           const activeIdx = targetIdx;
-          telescopeDetail.textContent = "Loading photograph...";
+          telescopeDetail.textContent = "Loading";
           const restoreDetail = () => {
             if (targetIdx === activeIdx && telescopeDetail) {
               telescopeDetail.textContent = deepSkyTargets[activeIdx].detail;
