@@ -12,21 +12,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="nightsky.webp" />
     <link rel="stylesheet" href="./stylenoai.css?v=900000000000000000000000000000000000000000000000000000000000000000000000000000000000" />
   </head>
 
   <body class="on-home">
-    <div id="loading-screen">
-      <div class="loader-circle-wrap">
-        <div class="loader-ring"></div>
-        <p id="loading-percentage">0%</p>
-      </div>
-      <p class="loader-text">Travelling to Space....</p>
-    </div>
-
     <div class="cursor-circle"></div>
     <canvas id="starfield" aria-hidden="true"></canvas>
     <div id="rocket-transit" aria-hidden="true">
@@ -355,12 +348,11 @@
 
           <p>
             Remember how as kids, we would question just about everything? For me,
-            I guess I never really grew out of that phase (perhaps a good thing).
+            I never really grew out of that phase (perhaps a good thing).
             I'm driven by curiosity and the belief that there's always more to
-            learn, so I want to keep exploring new things simply for the fun of
-            it. I don't like limiting myself to a single thing, and right now I'm
-            exploring both hardware and software. I want to bring the two together
-            and build things that go beyond the screen.
+            learn, so I want to keep exploring new things. I don't like limiting
+            myself to a single thing, and right now I'm exploring both hardware and software.
+            I want to bring the two together and build things that go beyond the screen.
           </p>
         </section>
 
@@ -447,11 +439,13 @@
           </p>
           <div class="projects-grid">
             <article class="project-card project-success">
-              <p class="status project-type">
-                <span class="status-dot" aria-hidden="true"></span>
-                Web App
-              </p>
-              <h3>1. Habit Tracker</h3>
+              <div class="project-card-header">
+                <h3>1. Habit Tracker</h3>
+                <p class="status project-type">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Web App
+                </p>
+              </div>
 
               <p>
                 I wanted an app where I could track my habits and get a weekly
@@ -469,11 +463,13 @@
             </article>
 
             <article class="project-card project-success">
-              <p class="status project-type">
-                <span class="status-dot" aria-hidden="true"></span>
-                Web App
-              </p>
-              <h3>2. Study Planner</h3>
+              <div class="project-card-header">
+                <h3>2. Study Planner</h3>
+                <p class="status project-type">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Web App
+                </p>
+              </div>
 
               <p>
                 Pretty much what the name suggests. You can write down your study
@@ -491,11 +487,13 @@
             </article>
 
             <article class="project-card project-success">
-              <p class="status project-type">
-                <span class="status-dot" aria-hidden="true"></span>
-                Hardware
-              </p>
-              <h3>3. Bluetooth Controlled Car</h3>
+              <div class="project-card-header">
+                <h3>3. Bluetooth Controlled Car</h3>
+                <p class="status project-type">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Hardware
+                </p>
+              </div>
 
               <p>
                 A small car controlled over Bluetooth. Not much to explain here.
@@ -511,11 +509,13 @@
             </article>
 
             <article class="project-card project-unsuccessful">
-              <p class="status unsuccessful project-type">
-                <span class="status-dot" aria-hidden="true"></span>
-                Web App
-              </p>
-              <h3>4. Itinera</h3>
+              <div class="project-card-header">
+                <h3>4. Itinera</h3>
+                <p class="status unsuccessful project-type">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Web App
+                </p>
+              </div>
 
               <p>
                 I wanted to build an LLM powered travel planner for a hackathon
@@ -534,11 +534,13 @@
             </article>
 
             <article class="project-card project-success">
-              <p class="status project-type">
-                <span class="status-dot" aria-hidden="true"></span>
-                Portfolio
-              </p>
-              <h3>5. Personal Website (This)</h3>
+              <div class="project-card-header">
+                <h3>5. Personal Website (This)</h3>
+                <p class="status project-type">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Portfolio
+                </p>
+              </div>
 
               <p>
                 An excuse to build something for myself and have fun with it. Life is too short to keep your personality on mute. :p
@@ -553,11 +555,13 @@
             </article>
 
             <article class="project-card project-unsuccessful">
-              <p class="status unsuccessful project-type">
-                <span class="status-dot" aria-hidden="true"></span>
-                Web App
-              </p>
-              <h3>6. Medic.in</h3>
+              <div class="project-card-header">
+                <h3>6. Medic.in</h3>
+                <p class="status unsuccessful project-type">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Web App
+                </p>
+              </div>
               <p>
                 Built this during a hackathon with my team. I worked on the maps
                 section using openstreetmap (osm), which was my first time working
@@ -589,6 +593,7 @@
               <img
                 src="images/photography/birds.jpg"
                 alt="Fleeting departures"
+                loading="lazy"
               />
               <figcaption>Fleeting departures</figcaption>
             </figure>
@@ -597,6 +602,7 @@
               <img
                 src="images/photography/busyroadedit.jpg"
                 alt="Blur of neon pulses through the city"
+                loading="lazy"
               />
               <figcaption>Blur of neon pulses through the city</figcaption>
             </figure>
@@ -605,6 +611,7 @@
               <img
                 src="images/photography/monument.jpg"
                 alt="Weathering Stone"
+                loading="lazy"
               />
               <figcaption>Weathering Stone</figcaption>
             </figure>
@@ -613,6 +620,7 @@
               <img
                 src="images/photography/streetlight.jpg"
                 alt="Solitary"
+                loading="lazy"
               />
               <figcaption>Solitary</figcaption>
             </figure>
@@ -621,6 +629,7 @@
               <img
                 src="images/photography/catnew.jpeg"
                 alt="An orange car"
+                loading="lazy"
               />
               <figcaption>An orange car</figcaption>
             </figure>
@@ -629,6 +638,7 @@
               <img
                 src="images/photography/f1.jpg"
                 alt="Red Bull Racing RB14 showcar"
+                loading="lazy"
               />
               <figcaption>Red Bull Racing RB14 showcar</figcaption>
             </figure>
@@ -637,6 +647,7 @@
               <img
                 src="images/photography/prettysky.jpg"
                 alt="Crimson Horizon"
+                loading="lazy"
               />
               <figcaption>Crimson Horizon</figcaption>
             </figure>
@@ -645,6 +656,7 @@
               <img
                 src="images/photography/momchild.jpg"
                 alt="A Shared Glimpse"
+                loading="lazy"
               />
               <figcaption>A Shared Glimpse</figcaption>
             </figure>
@@ -653,6 +665,7 @@
               <img
                 src="images/photography/tajmahal.jpeg"
                 alt="Taj Mahal"
+                loading="lazy"
               />
               <figcaption>Love set in stone</figcaption>
             </figure>
@@ -661,6 +674,7 @@
               <img
                 src="images/photography/qutub.jpeg"
                 alt="Qutub Minar"
+                loading="lazy"
               />
               <figcaption>Standing Guard</figcaption>
             </figure>
@@ -730,45 +744,40 @@
               <img
                 class="telescope-slide telescope-sharp-img is-active"
                 data-target-idx="0"
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg?width=1000"
+                data-src="https://commons.wikimedia.org/wiki/Special:FilePath/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg?width=1000"
                 alt="Pillars of Creation in the Eagle Nebula captured by Hubble"
-                loading="eager"
                 decoding="async"
                 draggable="false"
               />
               <img
                 class="telescope-slide telescope-sharp-img"
                 data-target-idx="1"
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Black_hole_-_Messier_87_crop_max_res.jpg?width=1000"
+                data-src="https://commons.wikimedia.org/wiki/Special:FilePath/Black_hole_-_Messier_87_crop_max_res.jpg?width=1000"
                 alt="Supermassive black hole M87* captured by the Event Horizon Telescope"
-                loading="eager"
                 decoding="async"
                 draggable="false"
               />
               <img
                 class="telescope-slide telescope-sharp-img"
                 data-target-idx="2"
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg?width=1000"
+                data-src="https://commons.wikimedia.org/wiki/Special:FilePath/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg?width=1000"
                 alt="M42 Orion Nebula captured by Hubble Space Telescope"
-                loading="eager"
                 decoding="async"
                 draggable="false"
               />
               <img
                 class="telescope-slide telescope-sharp-img"
                 data-target-idx="3"
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/NGC7293_(2004).jpg?width=1000"
+                data-src="https://commons.wikimedia.org/wiki/Special:FilePath/NGC7293_(2004).jpg?width=1000"
                 alt="Helix Nebula NGC 7293 captured by Hubble Space Telescope"
-                loading="eager"
                 decoding="async"
                 draggable="false"
               />
               <img
                 class="telescope-slide telescope-sharp-img"
                 data-target-idx="4"
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Crab_Nebula.jpg?width=1000"
+                data-src="https://commons.wikimedia.org/wiki/Special:FilePath/Crab_Nebula.jpg?width=1000"
                 alt="M1 Crab Nebula supernova remnant captured by Hubble"
-                loading="eager"
                 decoding="async"
                 draggable="false"
               />
@@ -856,7 +865,6 @@
         "#projects > p",
         ".project-card",
         "#photography > h2",
-        ".photography-grid",
         "#art > h2",
         ".coming-soon-box",
         ".canvas-hud",
@@ -947,14 +955,22 @@
         const isCanvasTab = targetId === "canvas-tab";
         const nextSection = document.getElementById(targetId);
 
+        if (targetId === "photography-tab" && typeof window.ensurePhotographyImagesLoaded === "function") {
+          window.ensurePhotographyImagesLoaded();
+        }
+
         if (reducedMotionQuery.matches) {
-          if (currentActive) currentActive.classList.remove("active");
+          if (currentActive) {
+            currentActive.classList.remove("active", "is-entered");
+          }
           document.body.classList.toggle("on-home", targetId === "about-tab");
           if (typeof window.setCanvasPaintMode === "function") {
             window.setCanvasPaintMode(isCanvasTab);
           }
           window.scrollTo({ top: 0, behavior: "instant" });
-          if (nextSection) nextSection.classList.add("active");
+          if (nextSection) {
+            nextSection.classList.add("active", "is-entered");
+          }
           return;
         }
 
@@ -974,7 +990,13 @@
           void rocketTransit.offsetWidth;
           rocketTransit.classList.add(direction > 0 ? "fly-right" : "fly-left");
         }
-        if (!isCanvasTab && typeof window.triggerRocketBoost === "function") {
+        const leavingCanvasTab =
+          currentActive && currentActive.id === "canvas-tab" && !isCanvasTab;
+
+        if (leavingCanvasTab && typeof window.exitCanvasToWarp === "function") {
+          window.exitCanvasToWarp();
+        }
+        if (typeof window.triggerRocketBoost === "function") {
           window.triggerRocketBoost(direction, 1300);
         }
 
@@ -987,7 +1009,7 @@
 
         setTimeout(() => {
           if (currentActive) {
-            currentActive.classList.remove("active", outClass);
+            currentActive.classList.remove("active", "is-entered", outClass);
             resetSectionReveal(currentActive);
           }
 
@@ -1001,7 +1023,13 @@
           window.scrollTo({ top: 0, behavior: "instant" });
 
           if (nextSection) {
+            nextSection.classList.remove("is-entered");
             nextSection.classList.add("active", inClass);
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                nextSection.classList.add("is-entered");
+              });
+            });
             setTimeout(() => {
               nextSection.classList.remove(inClass);
               if (rocketTransit) {
@@ -1069,23 +1097,36 @@
         });
       });
 
-      // Hero Title & Peripheral Editorial Fade-In
+      // Hero Orbital & Editorial Staggered Reveal (non-blocking)
+      const heroOrbitSystem = document.querySelector(".hero-orbit-system");
       const heroTitle = document.querySelector(".hero-title");
       const heroSubtitle = document.querySelector(".hero-subtitle");
+      const heroConstellation = document.querySelector(".hero-constellation");
       const heroPeripherals = document.querySelectorAll(".hero-peripheral");
       if (heroTitle) {
+        let heroRevealed = false;
         const revealHeroElements = () => {
-          heroTitle.classList.add("is-revealed");
-          if (heroSubtitle) heroSubtitle.classList.add("is-revealed");
-          heroPeripherals.forEach((el) => el.classList.add("is-revealed"));
+          if (heroRevealed) return;
+          heroRevealed = true;
+          requestAnimationFrame(() => {
+            if (heroOrbitSystem) heroOrbitSystem.classList.add("is-revealed");
+            heroTitle.classList.add("is-revealed");
+            if (heroSubtitle) heroSubtitle.classList.add("is-revealed");
+            if (heroConstellation) heroConstellation.classList.add("is-revealed");
+            heroPeripherals.forEach((el) => el.classList.add("is-revealed"));
+          });
         };
 
-        if (document.readyState === "complete") {
-          setTimeout(revealHeroElements, 450);
+        if (reducedMotionQuery.matches) {
+          revealHeroElements();
         } else {
-          window.addEventListener("load", () =>
-            setTimeout(revealHeroElements, 450)
-          );
+          const fallbackTimer = setTimeout(revealHeroElements, 300);
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+              clearTimeout(fallbackTimer);
+              revealHeroElements();
+            });
+          }
         }
       }
 
@@ -1100,8 +1141,11 @@
       const orbitStage = document.getElementById("orbit-stage");
       const planetTooltip = document.getElementById("planet-tooltip");
 
-      // Interactive 3D Orbit Pointer Drag Rotation with Smooth Damping & Inertia
+      // Interactive 3D Orbit Pointer Drag Rotation with Smooth Damping & Inertia (desktop mouse only)
       if (heroEl && orbitStage) {
+        const disableOrbitDragQuery = window.matchMedia(
+          "(max-width: 768px), (hover: none), (pointer: coarse)"
+        );
         let targetRx = 0;
         let targetRy = 0;
         let currentRx = 0;
@@ -1170,7 +1214,8 @@
         };
 
         heroEl.addEventListener("pointerdown", (e) => {
-          if (e.pointerType === "mouse" && e.button !== 0) return;
+          if (e.pointerType !== "mouse" || e.button !== 0) return;
+          if (disableOrbitDragQuery.matches) return;
           if (
             e.target.closest(
               ".hero-peripheral, .telescope-modal, .modal"
@@ -1228,6 +1273,9 @@
 
         window.addEventListener("pointerup", finishOrbitDrag);
         window.addEventListener("pointercancel", finishOrbitDrag);
+        disableOrbitDragQuery.addEventListener("change", (e) => {
+          if (e.matches) finishOrbitDrag();
+        });
 
         // Guard planet links and background clicks when a drag occurred (>= 5px)
         heroEl.addEventListener(
@@ -1372,6 +1420,7 @@
 
       function openTelescopeModal() {
         if (!telescopeModal) return;
+        hydrateTelescopeSlides();
         telescopeModal.classList.add("is-open");
         telescopeModal.setAttribute("aria-hidden", "false");
         requestAnimationFrame(() => centerLens({ smooth: false }));
@@ -1380,6 +1429,22 @@
         }
         if (telescopeModalClose) {
           telescopeModalClose.focus({ preventScroll: true });
+        }
+        const activeSlide = sharpSlides[targetIdx];
+        if (
+          activeSlide &&
+          telescopeDetail &&
+          !(activeSlide.complete && activeSlide.naturalWidth > 0)
+        ) {
+          const activeIdx = targetIdx;
+          telescopeDetail.textContent = "Loading photograph...";
+          const restoreDetail = () => {
+            if (targetIdx === activeIdx && telescopeDetail) {
+              telescopeDetail.textContent = deepSkyTargets[activeIdx].detail;
+            }
+          };
+          activeSlide.addEventListener("load", restoreDetail, { once: true });
+          activeSlide.addEventListener("error", restoreDetail, { once: true });
         }
       }
 
@@ -1400,6 +1465,12 @@
       window.closeTelescopeModal = closeTelescopeModal;
 
       if (telescopeTrigger) {
+        telescopeTrigger.addEventListener("pointerenter", hydrateTelescopeSlides, {
+          once: true,
+        });
+        telescopeTrigger.addEventListener("focus", hydrateTelescopeSlides, {
+          once: true,
+        });
         telescopeTrigger.addEventListener("click", () => {
           if (telescopeModal && telescopeModal.classList.contains("is-open")) {
             closeTelescopeModal();
@@ -1504,13 +1575,21 @@
 
       let targetIdx = 0;
       let pendingIdx = 0;
+      let telescopeHydrated = false;
 
-      // Pre-decode all pre-mounted slides so swap is instantaneous
-      sharpSlides.forEach((img) => {
-        if (typeof img.decode === "function") {
-          img.decode().catch(() => {});
-        }
-      });
+      function hydrateTelescopeSlides() {
+        if (telescopeHydrated) return;
+        telescopeHydrated = true;
+        sharpSlides.forEach((img) => {
+          const dataSrc = img.getAttribute("data-src");
+          if (dataSrc && !img.getAttribute("src")) {
+            img.src = dataSrc;
+          }
+          if (typeof img.decode === "function") {
+            img.decode().catch(() => {});
+          }
+        });
+      }
 
       function activateTelescopeSlide(idx) {
         const next = deepSkyTargets[idx];
@@ -1526,6 +1605,7 @@
         if (sharpSlides.length === 0 || !telescopeTarget || !telescopeDetail) {
           return;
         }
+        hydrateTelescopeSlides();
         const total = deepSkyTargets.length;
         const chosenIdx = ((pendingIdx + step) % total + total) % total;
         pendingIdx = chosenIdx;
@@ -1902,6 +1982,55 @@
 
       // Photography Multi-Column Sliding Gallery
       const photoGrid = document.querySelector(".photography-grid");
+      const boundPhotoImages = new WeakSet();
+      function syncPhotoImageStates() {
+        document.querySelectorAll("#photography-tab .photo-frame img").forEach((img) => {
+          if (boundPhotoImages.has(img)) return;
+          boundPhotoImages.add(img);
+
+          const markFrameLoaded = () => {
+            img.classList.add("is-loaded");
+            const frame = img.closest(".photo-frame");
+            if (frame) frame.classList.add("is-loaded");
+          };
+
+          const revealWhenDecoded = () => {
+            if (typeof img.decode === "function") {
+              img.decode().then(
+                () => requestAnimationFrame(markFrameLoaded),
+                () => requestAnimationFrame(markFrameLoaded)
+              );
+            } else {
+              requestAnimationFrame(markFrameLoaded);
+            }
+          };
+
+          if (img.complete && img.naturalWidth > 0) {
+            if (typeof img.decode === "function") {
+              img.decode().then(markFrameLoaded, markFrameLoaded);
+            } else {
+              markFrameLoaded();
+            }
+          } else {
+            img.addEventListener("load", revealWhenDecoded, { once: true });
+            img.addEventListener("error", () => requestAnimationFrame(markFrameLoaded), {
+              once: true,
+            });
+          }
+        });
+      }
+
+      window.ensurePhotographyImagesLoaded = function () {
+        document
+          .querySelectorAll("#photography-tab .photo-frame img")
+          .forEach((img) => {
+            if (img.loading === "lazy") {
+              img.loading = "eager";
+            }
+          });
+        syncPhotoImageStates();
+      };
+
       if (photoGrid) {
         const originalFrames = Array.from(
           photoGrid.querySelectorAll(".photo-frame")
@@ -1924,6 +2053,7 @@
             col.className = `photo-column ${
               colIndex % 2 === 1 ? "dir-down" : "dir-up"
             }`;
+            col.style.setProperty("--col-index", colIndex);
 
             const primaryGroup = document.createElement("div");
             primaryGroup.className = "photo-group";
@@ -1961,10 +2091,26 @@
             col.appendChild(track);
             photoGrid.appendChild(col);
           });
+
+          syncPhotoImageStates();
         }
 
         buildPhotographyColumns();
         mobilePhotoQuery.addEventListener("change", buildPhotographyColumns);
+
+        // Quietly warm gallery photos right after initial hero settle
+        const schedulePhotoWarmup = () => {
+          setTimeout(() => {
+            window.ensurePhotographyImagesLoaded();
+          }, 350);
+        };
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", schedulePhotoWarmup, {
+            once: true,
+          });
+        } else {
+          schedulePhotoWarmup();
+        }
       }
 
       // Lightbox Modal Logic (shared by photography gallery & telescope lens)

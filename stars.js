@@ -22,6 +22,20 @@ if (canvas && ctx) {
   let boostElapsed = 0;
   let boostDuration = 1300;
   let boostDirection = 1;
+  let pendingEditMode = null;
+  let canvasExitFadeActive = false;
+  let canvasExitFadeElapsed = 0;
+  const CANVAS_EXIT_FADE_MS = 240;
+
+  window.exitCanvasToWarp = function () {
+    if (reducedMotion.matches) return;
+    pendingEditMode = null;
+    isEditMode = false;
+    isStationaryStars = false;
+    selectedStar = null;
+    canvasExitFadeElapsed = 0;
+    canvasExitFadeActive = true;
+  };
 
   window.triggerRocketBoost = function (direction = 1, duration = 1300) {
     if (reducedMotion.matches) return;
@@ -133,6 +147,16 @@ if (canvas && ctx) {
 
   // Activated ONLY when the user opens the "star canvas" tab
   window.setCanvasPaintMode = function (active) {
+    if (active === isEditMode && pendingEditMode === null) {
+      return;
+    }
+    if (rocketBoostActive && !reducedMotion.matches) {
+      pendingEditMode = active;
+      return;
+    }
+
+    pendingEditMode = null;
+    canvasExitFadeActive = false;
     isEditMode = active;
     isStationaryStars = active;
     selectedStar = null;
@@ -255,13 +279,7 @@ if (canvas && ctx) {
     { hex: "#bae6fd", rgb: "186, 230, 253", threshold: 1.0 },
   ];
 
-  const CANVAS_STAR_PALETTE = [
-    { hex: "#ffffff", rgb: "255, 255, 255", threshold: 0.72 },
-    { hex: "#bae6fd", rgb: "186, 230, 253", threshold: 0.9 },
-    { hex: "#fef3c7", rgb: "254, 243, 199", threshold: 1.0 },
-  ];
-
-  function pickStarColor(roll, palette = CANVAS_STAR_PALETTE) {
+  function pickStarColor(roll, palette = GLOBAL_STAR_PALETTE) {
     for (const entry of palette) {
       if (roll < entry.threshold) return entry;
     }
@@ -292,7 +310,7 @@ if (canvas && ctx) {
     return tiers;
   }
 
-  function createStars() {
+  function generateSkyStarField() {
     seed = 999;
     const baseCount =
       width < 768
@@ -300,11 +318,11 @@ if (canvas && ctx) {
         : TOTAL_STARS;
     const tiers = buildShuffledTiers(baseCount, 0.1, 0.25, "small");
 
-    stars = Array.from({ length: baseCount }, (_, index) => {
+    return Array.from({ length: baseCount }, (_, index) => {
       const bx = predictableRandom() * width;
       const by = predictableRandom() * height;
       const tier = tiers[index];
-      const color = pickStarColor(predictableRandom(), GLOBAL_STAR_PALETTE);
+      const color = pickStarColor(predictableRandom());
 
       let radius;
       let baseOpacity;
@@ -335,6 +353,7 @@ if (canvas && ctx) {
         radius,
         baseOpacity,
         glowSpread,
+        hex: color.hex,
         rgb: color.rgb,
         speed: predictableRandom() * 4 + 1,
         phase: predictableRandom() * Math.PI * 2,
@@ -343,120 +362,11 @@ if (canvas && ctx) {
     });
   }
 
-  const CANVAS_SNAP_RADIUS = 14;
-
-  function samplePoissonDisc(
-    regionWidth,
-    regionHeight,
-    minDist = 48,
-    maxGapDist = 58,
-    maxCandidates = 30
-  ) {
-    const cellSize = minDist / Math.SQRT2;
-    const cols = Math.max(1, Math.ceil(regionWidth / cellSize));
-    const rows = Math.max(1, Math.ceil(regionHeight / cellSize));
-    const grid = new Array(cols * rows).fill(-1);
-    const points = [];
-    const active = [];
-    const minDistSq = minDist * minDist;
-
-    const findNearestDistSq = (cx, cy, searchRadius) => {
-      const gx = Math.floor(cx / cellSize);
-      const gy = Math.floor(cy / cellSize);
-      const cellSpan = Math.max(2, Math.ceil(searchRadius / cellSize));
-      let nearestSq = Infinity;
-
-      for (
-        let ny = Math.max(0, gy - cellSpan);
-        ny <= Math.min(rows - 1, gy + cellSpan);
-        ny++
-      ) {
-        for (
-          let nx = Math.max(0, gx - cellSpan);
-          nx <= Math.min(cols - 1, gx + cellSpan);
-          nx++
-        ) {
-          const neighborIdx = grid[ny * cols + nx];
-          if (neighborIdx !== -1) {
-            const neighbor = points[neighborIdx];
-            const dx = neighbor.x - cx;
-            const dy = neighbor.y - cy;
-            const distSq = dx * dx + dy * dy;
-            if (distSq < nearestSq) {
-              nearestSq = distSq;
-            }
-          }
-        }
-      }
-
-      return nearestSq;
-    };
-
-    const insertPoint = (x, y) => {
-      const idx = points.length;
-      points.push({ x, y });
-      active.push(idx);
-      const gx = Math.floor(x / cellSize);
-      const gy = Math.floor(y / cellSize);
-      if (gx >= 0 && gx < cols && gy >= 0 && gy < rows) {
-        grid[gy * cols + gx] = idx;
-      }
-    };
-
-    insertPoint(
-      regionWidth * (0.25 + predictableRandom() * 0.5),
-      regionHeight * (0.25 + predictableRandom() * 0.5)
-    );
-
-    while (active.length > 0) {
-      const activeIndex = Math.floor(predictableRandom() * active.length);
-      const point = points[active[activeIndex]];
-      let found = false;
-
-      for (let i = 0; i < maxCandidates; i++) {
-        const angle = predictableRandom() * Math.PI * 2;
-        const radius = minDist * (1 + predictableRandom());
-        const cx = point.x + Math.cos(angle) * radius;
-        const cy = point.y + Math.sin(angle) * radius;
-
-        if (cx < 0 || cx >= regionWidth || cy < 0 || cy >= regionHeight) {
-          continue;
-        }
-
-        if (findNearestDistSq(cx, cy, minDist) >= minDistSq) {
-          insertPoint(cx, cy);
-          found = true;
-          break;
-        }
-      }
-
-      if (!found) {
-        active.splice(activeIndex, 1);
-      }
-    }
-
-    // Gap-check pass so no empty region larger than ~90px exists without a star
-    const step = 22;
-    const maxGapDistSq = maxGapDist * maxGapDist;
-    for (let gy = step * 0.5; gy < regionHeight; gy += step) {
-      for (let gx = step * 0.5; gx < regionWidth; gx += step) {
-        const cx = Math.min(
-          regionWidth - 1,
-          Math.max(0, gx + (predictableRandom() - 0.5) * 12)
-        );
-        const cy = Math.min(
-          regionHeight - 1,
-          Math.max(0, gy + (predictableRandom() - 0.5) * 12)
-        );
-        const nearestSq = findNearestDistSq(cx, cy, maxGapDist + minDist);
-        if (nearestSq > maxGapDistSq && nearestSq >= minDistSq) {
-          insertPoint(cx, cy);
-        }
-      }
-    }
-
-    return points;
+  function createStars() {
+    stars = generateSkyStarField();
   }
+
+  const CANVAS_SNAP_RADIUS = 14;
 
   function createCustomStar(x, y) {
     const color = pickStarColor(Math.random());
@@ -465,11 +375,11 @@ if (canvas && ctx) {
       x,
       y,
       tier: "medium",
-      radius: 1.25 + Math.random() * 0.25,
+      radius: 1.45 + Math.random() * 0.25,
       baseOpacity: 0.85 + Math.random() * 0.15,
       glowSpread: 2,
       phase: Math.random() * Math.PI * 2,
-      twinkleSpeed: 0.8 + Math.random() * 1.1,
+      twinkleSpeed: 0.8 + Math.random() * 1.2,
       hex: color.hex,
       rgb: color.rgb,
       pulseElapsed: 0,
@@ -481,40 +391,7 @@ if (canvas && ctx) {
   }
 
   function createCanvasStars() {
-    seed = 2026;
-
-    // Poisson-disc sampled stars (~48px min distance) with gap-check pass (~90px max empty region)
-    const margin = 24;
-    const usableWidth = Math.max(48, width - margin * 2);
-    const usableHeight = Math.max(48, height - margin * 2);
-    const sampledPoints = samplePoissonDisc(usableWidth, usableHeight, 48, 58);
-
-    // 25% capped 1.3-1.5px stars with tight 2px glow, 75% crisp 0.9-1.2px pinpricks (zero blur)
-    const tiers = buildShuffledTiers(sampledPoints.length, 0, 0.25, "small");
-
-    canvasStars = sampledPoints.map((pt, index) => {
-      const tier = tiers[index];
-      const color = pickStarColor(predictableRandom());
-      const isMedium = tier === "medium";
-
-      return {
-        id: index,
-        x: margin + pt.x,
-        y: margin + pt.y,
-        tier,
-        radius: isMedium
-          ? 1.3 + predictableRandom() * 0.2
-          : 0.9 + predictableRandom() * 0.3,
-        baseOpacity: isMedium
-          ? 0.78 + predictableRandom() * 0.22
-          : 0.42 + predictableRandom() * 0.33,
-        glowSpread: isMedium ? 2 : 0,
-        phase: predictableRandom() * Math.PI * 2,
-        twinkleSpeed: 0.7 + predictableRandom() * 1.3,
-        hex: color.hex,
-        rgb: color.rgb,
-      };
-    });
+    canvasStars = generateSkyStarField();
   }
 
   function findCanvasStarAt(px, py, maxRadius = CANVAS_SNAP_RADIUS) {
@@ -592,9 +469,36 @@ if (canvas && ctx) {
     }, 10000);
   }
 
-  function drawConstellationCanvas(deltaTime, hideEditorPreview = false) {
+  function drawConstellationCanvas(
+    deltaTime,
+    hideEditorPreview = false,
+    transition = null
+  ) {
+    const isExitDissolve = Boolean(transition && transition.isExitDissolve);
+    const isBoostTransition = Boolean(
+      transition && transition.isBoostTransition
+    );
+    const activeEditor =
+      !hideEditorPreview && !isBoostTransition && !isExitDissolve;
+
+    if (isExitDissolve) {
+      ctx.save();
+      ctx.globalAlpha = transition.starVisibility;
+    } else if (isBoostTransition) {
+      ctx.save();
+      ctx.globalAlpha = transition.starVisibility;
+
+      const inT = Math.max(
+        0,
+        Math.min((transition.boostProgress - 0.62) / 0.38, 1)
+      );
+      const ease = 1 - Math.pow(1 - inT, 3);
+      const dist = -36 * (1 - ease);
+      ctx.translate(transition.flowX * dist, transition.flowY * dist);
+    }
+
     const hoveredStar =
-      !hideEditorPreview && mouseActive && mousePos.x !== null
+      activeEditor && mouseActive && mousePos.x !== null
         ? findCanvasStarAt(mousePos.x, mousePos.y)
         : null;
 
@@ -628,7 +532,7 @@ if (canvas && ctx) {
       ctx.stroke();
     }
 
-    if (!hideEditorPreview && selectedStar && mousePos.x !== null) {
+    if (activeEditor && selectedStar && mousePos.x !== null) {
       const previewX = hoveredStar ? hoveredStar.x : mousePos.x;
       const previewY = hoveredStar ? hoveredStar.y : mousePos.y;
       ctx.lineWidth = 1.1;
@@ -641,20 +545,20 @@ if (canvas && ctx) {
     }
     ctx.restore();
 
-    // 2. Crisp pinprick stars (0.9-1.2px zero blur; largest capped at 1.5px with tight 2px glow)
+    // 2. Static stars matching the global starfield distribution, tiers, and glow
     for (const star of allInteractiveStars) {
       if (!reducedMotion.matches) {
         star.phase += (star.twinkleSpeed * deltaTime) / 1000;
       }
       const isHovered = star === hoveredStar;
-      const isSelected = !hideEditorPreview && star === selectedStar;
+      const isSelected = activeEditor && star === selectedStar;
       const isConnected = connectedStarIds.has(star.id);
-      const twinkle = reducedMotion.matches ? 0 : Math.sin(star.phase) * 0.04;
+      const twinkle = reducedMotion.matches ? 0 : Math.sin(star.phase) * 0.05;
 
       let pulseScale = 1;
       let pulseProgress = null;
       if (
-        !hideEditorPreview &&
+        activeEditor &&
         !reducedMotion.matches &&
         star.pulseDuration > 0 &&
         star.pulseElapsed < star.pulseDuration
@@ -671,31 +575,32 @@ if (canvas && ctx) {
 
       const drawRadius = star.radius * pulseScale;
 
-      if (star.glowSpread > 0) {
-        const opacity = isHovered
-          ? 1
-          : Math.min(1, Math.max(0.75, star.baseOpacity + twinkle));
+      let baseAlpha;
+      if (star.tier === "bright") {
+        baseAlpha = 1.0;
+      } else if (star.tier === "medium") {
+        baseAlpha = Math.min(0.95, Math.max(0.7, star.baseOpacity + twinkle));
+      } else {
+        baseAlpha = Math.min(0.75, Math.max(0.48, star.baseOpacity + twinkle));
+      }
 
+      const opacity =
+        isHovered || isSelected
+          ? 1
+          : isConnected
+            ? Math.max(0.78, baseAlpha)
+            : baseAlpha;
+
+      if (star.glowSpread > 0) {
         ctx.save();
         ctx.shadowBlur = star.glowSpread;
-        ctx.shadowColor = `rgba(${star.rgb}, 0.85)`;
+        ctx.shadowColor = `rgba(${star.rgb}, ${star.tier === "bright" ? 0.9 : 0.78})`;
         ctx.beginPath();
         ctx.arc(star.x, star.y, drawRadius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${star.rgb}, ${opacity})`;
         ctx.fill();
         ctx.restore();
       } else {
-        const baseSmallOpacity = Math.min(
-          0.75,
-          Math.max(0.42, star.baseOpacity + twinkle)
-        );
-        const opacity =
-          isHovered || isSelected
-            ? 0.95
-            : isConnected
-              ? Math.max(0.75, baseSmallOpacity + 0.18)
-              : baseSmallOpacity;
-
         ctx.beginPath();
         ctx.arc(star.x, star.y, drawRadius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${star.rgb}, ${opacity})`;
@@ -730,52 +635,97 @@ if (canvas && ctx) {
         ctx.stroke();
       }
     }
+
+    if (isBoostTransition || isExitDissolve) {
+      ctx.restore();
+    }
   }
 
   function drawStars(deltaTime, hideEditorPreview = false) {
     ctx.clearRect(0, 0, width, height);
 
-    if (isEditMode) {
-      drawConstellationCanvas(deltaTime, hideEditorPreview);
-    } else {
-      let boostIntensity = 0;
-      let starVisibility = 1;
-      if (rocketBoostActive && !reducedMotion.matches) {
-        boostElapsed += deltaTime;
-        const progress = Math.min(boostElapsed / boostDuration, 1);
+    let boostIntensity = 0;
+    let starVisibility = 1;
+    let boostProgress = 0;
+    const isBoostRunning = rocketBoostActive && !reducedMotion.matches;
 
-        // Speed peaks mid-rocket flight, then eases down as content arrives
-        const speedPhase = Math.min(progress / 0.78, 1);
-        boostIntensity = Math.sin(speedPhase * Math.PI);
+    if (isBoostRunning) {
+      boostElapsed += deltaTime;
+      boostProgress = Math.min(boostElapsed / boostDuration, 1);
 
-        // Stars fade out smoothly a bit earlier as content arrives, then softly return
-        if (progress < 0.1) {
-          starVisibility = 1;
-        } else if (progress < 0.52) {
-          const fadeOutT = (progress - 0.1) / 0.42;
-          starVisibility =
-            0.05 + 0.95 * 0.5 * (1 + Math.cos(fadeOutT * Math.PI));
-        } else if (progress < 0.72) {
-          starVisibility = 0.05;
-        } else {
-          const fadeInT = (progress - 0.72) / 0.28;
-          starVisibility =
-            0.05 + 0.95 * 0.5 * (1 - Math.cos(fadeInT * Math.PI));
-        }
+      // Speed peaks mid-rocket flight, then eases down as content arrives
+      const speedPhase = Math.min(boostProgress / 0.78, 1);
+      boostIntensity = Math.sin(speedPhase * Math.PI);
 
-        if (progress >= 1) {
-          rocketBoostActive = false;
-          boostIntensity = 0;
-          starVisibility = 1;
-        }
+      // Stars fade out smoothly a bit earlier as content arrives, then softly return
+      if (boostProgress < 0.1) {
+        starVisibility = 1;
+      } else if (boostProgress < 0.52) {
+        const fadeOutT = (boostProgress - 0.1) / 0.42;
+        starVisibility =
+          0.05 + 0.95 * 0.5 * (1 + Math.cos(fadeOutT * Math.PI));
+      } else if (boostProgress < 0.72) {
+        starVisibility = 0.05;
+      } else {
+        const fadeInT = (boostProgress - 0.72) / 0.28;
+        starVisibility =
+          0.05 + 0.95 * 0.5 * (1 - Math.cos(fadeInT * Math.PI));
       }
 
-      // Opposite unit vector to rocket's exact trajectory across the viewport
-      const rocketDx = boostDirection * 1.16 * width;
-      const rocketDy = -0.56 * height;
-      const rocketLen = Math.hypot(rocketDx, rocketDy) || 1;
-      const flowX = -rocketDx / rocketLen;
-      const flowY = -rocketDy / rocketLen;
+      // Swap canvas edit mode seamlessly right at the 0.05 visibility trough
+      if (pendingEditMode !== null && boostProgress >= 0.62) {
+        isEditMode = pendingEditMode;
+        isStationaryStars = pendingEditMode;
+        selectedStar = null;
+        if (pendingEditMode) {
+          stardust = [];
+        }
+        pendingEditMode = null;
+      }
+
+      if (boostProgress >= 1) {
+        if (pendingEditMode !== null) {
+          isEditMode = pendingEditMode;
+          isStationaryStars = pendingEditMode;
+          selectedStar = null;
+          if (pendingEditMode) stardust = [];
+          pendingEditMode = null;
+        }
+        rocketBoostActive = false;
+        boostIntensity = 0;
+        starVisibility = 1;
+      }
+    }
+
+    // Opposite unit vector to rocket's exact trajectory across the viewport
+    const rocketDx = boostDirection * 1.16 * width;
+    const rocketDy = -0.56 * height;
+    const rocketLen = Math.hypot(rocketDx, rocketDy) || 1;
+    const flowX = -rocketDx / rocketLen;
+    const flowY = -rocketDy / rocketLen;
+
+    if (isEditMode) {
+      drawConstellationCanvas(deltaTime, hideEditorPreview, {
+        isBoostTransition: rocketBoostActive && !reducedMotion.matches && !hideEditorPreview,
+        boostIntensity,
+        starVisibility,
+        boostProgress,
+        flowX,
+        flowY,
+      });
+    } else {
+      if (canvasExitFadeActive && !reducedMotion.matches) {
+        canvasExitFadeElapsed += deltaTime;
+        const exitT = Math.min(canvasExitFadeElapsed / CANVAS_EXIT_FADE_MS, 1);
+        drawConstellationCanvas(deltaTime, true, {
+          isExitDissolve: true,
+          starVisibility: 1 - exitT,
+        });
+        starVisibility *= exitT;
+        if (exitT >= 1) {
+          canvasExitFadeActive = false;
+        }
+      }
 
       const nearCursorStars = [];
       const cursorRadius = 150;
@@ -1065,6 +1015,14 @@ if (canvas && ctx) {
     lastTime = 0;
 
     if (reducedMotion.matches) {
+      if (pendingEditMode !== null) {
+        isEditMode = pendingEditMode;
+        isStationaryStars = pendingEditMode;
+        selectedStar = null;
+        pendingEditMode = null;
+      }
+      rocketBoostActive = false;
+      canvasExitFadeActive = false;
       drawStars(0);
     } else {
       animationId = requestAnimationFrame(animate);
@@ -1317,57 +1275,17 @@ if (contactForm) {
   });
 }
 
-// Fix loading
-const backgroundImage = new Image();
-backgroundImage.src = new URL("nightsky.webp", document.baseURI).href;
-
-backgroundImage.onload = () => {
+// Hero nightsky background fade-in (handles cached & uncached loads)
+const markHeroBackgroundLoaded = () => {
   document.querySelectorAll("#hero, .hero").forEach((hero) => {
     hero.classList.add("background-loaded");
   });
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-  const loadingScreen = document.getElementById("loading-screen");
-  const percentageText = document.getElementById("loading-percentage");
-  let progress = 0;
+const backgroundImage = new Image();
+backgroundImage.onload = markHeroBackgroundLoaded;
+backgroundImage.src = new URL("nightsky.webp", document.baseURI).href;
 
-  const loadingInterval = setInterval(() => {
-    if (progress < 90) {
-      progress += Math.floor(Math.random() * 5) + 1;
-      if (progress > 90) progress = 90;
-
-      if (percentageText) {
-        percentageText.innerText = `${progress}%`;
-      }
-    }
-  }, 100);
-
-  window.addEventListener("load", () => {
-    clearInterval(loadingInterval);
-
-    let finalProgress = progress;
-    const finishInterval = setInterval(() => {
-      finalProgress += 2;
-
-      if (finalProgress >= 100) {
-        finalProgress = 100;
-        clearInterval(finishInterval);
-
-        if (percentageText) {
-          percentageText.innerText = "100%";
-        }
-
-        setTimeout(() => {
-          if (loadingScreen) {
-            loadingScreen.classList.add("hidden");
-          }
-        }, 400);
-      } else {
-        if (percentageText) {
-          percentageText.innerText = `${finalProgress}%`;
-        }
-      }
-    }, 20);
-  });
-});
+if (backgroundImage.complete && backgroundImage.naturalWidth > 0) {
+  markHeroBackgroundLoaded();
+}
