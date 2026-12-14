@@ -16,14 +16,42 @@
       rel="stylesheet"
     />
     <link rel="preload" as="image" href="nightsky.webp" />
-    <link rel="stylesheet" href="./stylenoai.css?v=900000000000000000000000000000000000000000000000000000000000000000000000000000000000" />
+    <style>
+      html, body {
+        margin: 0;
+        background-color: #090a10;
+        color: #e6e1dc;
+      }
+      #starfield {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      #rocket-transit {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 54px;
+        height: 82px;
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+      }
+      #rocket-transit.fly-right,
+      #rocket-transit.fly-left {
+        visibility: visible;
+      }
+    </style>
+    <link rel="stylesheet" href="./stylenoai.css?v=3" />
   </head>
 
   <body class="on-home">
     <div class="cursor-circle"></div>
     <canvas id="starfield" aria-hidden="true"></canvas>
     <div id="rocket-transit" aria-hidden="true">
-      <svg class="rocket-ship" viewBox="0 0 54 82" fill="none">
+      <svg class="rocket-ship" width="54" height="82" viewBox="0 0 54 82" fill="none">
         <defs>
           <linearGradient id="rocketHullGrad" x1="16" y1="6" x2="38" y2="56" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#f8fafc" />
@@ -590,92 +618,132 @@
 
           <div class="photography-grid">
             <figure class="photo-frame">
-              <img
-                src="images/photography/birds.jpg"
-                alt="Fleeting departures"
-                loading="lazy"
-              />
+              <div class="photo-media">
+                <img
+                  src="images/photography/birds.jpg"
+                  alt="Fleeting departures"
+                  width="4207"
+                  height="2529"
+                  loading="lazy"
+                />
+              </div>
               <figcaption>Fleeting departures</figcaption>
             </figure>
 
             <figure class="photo-frame">
-              <img
-                src="images/photography/busyroadedit.jpg"
-                alt="Blur of neon pulses through the city"
-                loading="lazy"
-              />
+              <div class="photo-media">
+                <img
+                  src="images/photography/busyroadedit.jpg"
+                  alt="Blur of neon pulses through the city"
+                  width="1740"
+                  height="2591"
+                  loading="lazy"
+                />
+              </div>
               <figcaption>Blur of neon pulses through the city</figcaption>
             </figure>
 
             <figure class="photo-frame">
-              <img
-                src="images/photography/monument.jpg"
-                alt="Weathering Stone"
-                loading="lazy"
-              />
+              <div class="photo-media">
+                <img
+                  src="images/photography/monument.jpg"
+                  alt="Weathering Stone"
+                  width="3213"
+                  height="2092"
+                  loading="lazy"
+                />
+              </div>
               <figcaption>Weathering Stone</figcaption>
             </figure>
 
             <figure class="photo-frame">
-              <img
-                src="images/photography/streetlight.jpg"
-                alt="Solitary"
-                loading="lazy"
-              />
+              <div class="photo-media">
+                <img
+                  src="images/photography/streetlight.jpg"
+                  alt="Solitary"
+                  width="3072"
+                  height="4080"
+                  loading="lazy"
+                />
+              </div>
               <figcaption>Solitary</figcaption>
             </figure>
 
             <figure class="photo-frame">
-              <img
-                src="images/photography/catnew.jpeg"
-                alt="An orange car"
-                loading="lazy"
-              />
+              <div class="photo-media">
+                <img
+                  src="images/photography/catnew.jpeg"
+                  alt="An orange car"
+                  width="1728"
+                  height="3112"
+                  loading="lazy"
+                />
+              </div>
               <figcaption>An orange car</figcaption>
             </figure>
 
             <figure class="photo-frame">
-              <img
-                src="images/photography/f1.jpg"
-                alt="Red Bull Racing RB14 showcar"
-                loading="lazy"
-              />
+              <div class="photo-media">
+                <img
+                  src="images/photography/f1.jpg"
+                  alt="Red Bull Racing RB14 showcar"
+                  width="3464"
+                  height="1728"
+                  loading="lazy"
+                />
+              </div>
               <figcaption>Red Bull Racing RB14 showcar</figcaption>
             </figure>
 
             <figure class="photo-frame">
-              <img
-                src="images/photography/prettysky.jpg"
-                alt="Crimson Horizon"
-                loading="lazy"
-              />
+              <div class="photo-media">
+                <img
+                  src="images/photography/prettysky.jpg"
+                  alt="Crimson Horizon"
+                  width="3347"
+                  height="1872"
+                  loading="lazy"
+                />
+              </div>
               <figcaption>Crimson Horizon</figcaption>
             </figure>
 
             <figure class="photo-frame">
-              <img
-                src="images/photography/momchild.jpg"
-                alt="A Shared Glimpse"
-                loading="lazy"
-              />
+              <div class="photo-media">
+                <img
+                  src="images/photography/momchild.jpg"
+                  alt="A Shared Glimpse"
+                  width="1627"
+                  height="3760"
+                  loading="lazy"
+                />
+              </div>
               <figcaption>A Shared Glimpse</figcaption>
             </figure>
 
             <figure class="photo-frame">
-              <img
-                src="images/photography/tajmahal.jpeg"
-                alt="Taj Mahal"
-                loading="lazy"
-              />
+              <div class="photo-media">
+                <img
+                  src="images/photography/tajmahal.jpeg"
+                  alt="Taj Mahal"
+                  width="4064"
+                  height="3048"
+                  loading="lazy"
+                />
+              </div>
               <figcaption>Love set in stone</figcaption>
             </figure>
 
             <figure class="photo-frame">
-              <img
-                src="images/photography/qutub.jpeg"
-                alt="Qutub Minar"
-                loading="lazy"
-              />
+              <div class="photo-media">
+                <img
+                  src="images/photography/qutub.jpeg"
+                  alt="Qutub Minar"
+                  width="3048"
+                  height="4064"
+                  loading="lazy"
+                />
+              </div>
               <figcaption>Standing Guard</figcaption>
             </figure>
           </div>
@@ -1790,6 +1858,7 @@
       }
 
       let userPausedAudio = false;
+      let audioGraphUnlockCleanup = null;
 
       function updateAudioUI() {
         if (audioDevice) {
@@ -1818,6 +1887,9 @@
         if (!ensureAudioGraph()) {
           if (audioDial) audioDial.title = "Web Audio unsupported";
           return;
+        }
+        if (typeof audioGraphUnlockCleanup === "function") {
+          audioGraphUnlockCleanup();
         }
         if (audioCtx.state === "suspended") {
           audioCtx
@@ -1882,25 +1954,23 @@
         });
       }
 
-      // Autoplay nebula sound immediately on load if permitted; otherwise unlock on first user interaction
+      // Defer Web Audio creation until first user interaction or play press
       (function initNebulaAutoplay() {
-        if (!ensureAudioGraph() || !audioCtx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
 
         const unlockEvents = ["pointerdown", "pointerup", "click", "keydown", "touchend"];
+        let stateListenerAttached = false;
+
         const cleanupUnlock = () => {
           unlockEvents.forEach((evt) =>
             window.removeEventListener(evt, handleFirstGesture, true)
           );
-        };
-
-        audioCtx.addEventListener("statechange", () => {
-          if (audioCtx.state === "running") {
-            if (!userPausedAudio && !isAudioPlaying) {
-              activateAudioPlayback();
-            }
-            cleanupUnlock();
+          if (audioGraphUnlockCleanup === cleanupUnlock) {
+            audioGraphUnlockCleanup = null;
           }
-        });
+        };
+        audioGraphUnlockCleanup = cleanupUnlock;
 
         const handleFirstGesture = (e) => {
           if (
@@ -1908,13 +1978,34 @@
             typeof e.target.closest === "function" &&
             (e.target.closest("#audio-dial") || e.target.closest(".audio-preset-btn"))
           ) {
-            if (audioCtx.state === "running") cleanupUnlock();
             return;
           }
           if (userPausedAudio || isAudioPlaying) {
-            if (audioCtx.state === "running") cleanupUnlock();
+            cleanupUnlock();
             return;
           }
+          if (!ensureAudioGraph() || !audioCtx) {
+            cleanupUnlock();
+            return;
+          }
+          if (!stateListenerAttached) {
+            stateListenerAttached = true;
+            audioCtx.addEventListener("statechange", () => {
+              if (audioCtx.state === "running") {
+                if (!userPausedAudio && !isAudioPlaying) {
+                  activateAudioPlayback();
+                }
+                cleanupUnlock();
+              }
+            });
+          }
+
+          if (audioCtx.state === "running") {
+            activateAudioPlayback();
+            cleanupUnlock();
+            return;
+          }
+
           audioCtx
             .resume()
             .then(() => {
@@ -1925,22 +2016,6 @@
             })
             .catch(() => {});
         };
-
-        if (audioCtx.state === "running") {
-          activateAudioPlayback();
-          return;
-        }
-
-        // Non-blocking attempt to resume immediately; registers gesture unlock unconditionally
-        audioCtx
-          .resume()
-          .then(() => {
-            if (!userPausedAudio && !isAudioPlaying && audioCtx.state === "running") {
-              activateAudioPlayback();
-              cleanupUnlock();
-            }
-          })
-          .catch(() => {});
 
         unlockEvents.forEach((evt) =>
           window.addEventListener(evt, handleFirstGesture, {
@@ -1983,49 +2058,87 @@
       // Photography Multi-Column Sliding Gallery
       const photoGrid = document.querySelector(".photography-grid");
       const boundPhotoImages = new WeakSet();
+      const loadedPhotoSrcs = new Set();
+      let allPhotographyTriggered = false;
+
+      function markPhotoSrcLoaded(src) {
+        if (!src) return;
+        loadedPhotoSrcs.add(src);
+        document
+          .querySelectorAll("#photography-tab .photo-frame img")
+          .forEach((el) => {
+            if (el.getAttribute("src") === src) {
+              el.classList.add("is-loaded");
+              const frame = el.closest(".photo-frame");
+              if (frame) frame.classList.add("is-loaded");
+            }
+          });
+      }
+
       function syncPhotoImageStates() {
         document.querySelectorAll("#photography-tab .photo-frame img").forEach((img) => {
-          if (boundPhotoImages.has(img)) return;
-          boundPhotoImages.add(img);
-
-          const markFrameLoaded = () => {
+          const src = img.getAttribute("src");
+          if (src && loadedPhotoSrcs.has(src)) {
             img.classList.add("is-loaded");
             const frame = img.closest(".photo-frame");
             if (frame) frame.classList.add("is-loaded");
-          };
+          }
+
+          if (boundPhotoImages.has(img)) return;
+          boundPhotoImages.add(img);
 
           const revealWhenDecoded = () => {
             if (typeof img.decode === "function") {
               img.decode().then(
-                () => requestAnimationFrame(markFrameLoaded),
-                () => requestAnimationFrame(markFrameLoaded)
+                () => requestAnimationFrame(() => markPhotoSrcLoaded(src)),
+                () => requestAnimationFrame(() => markPhotoSrcLoaded(src))
               );
             } else {
-              requestAnimationFrame(markFrameLoaded);
+              requestAnimationFrame(() => markPhotoSrcLoaded(src));
             }
           };
 
           if (img.complete && img.naturalWidth > 0) {
             if (typeof img.decode === "function") {
-              img.decode().then(markFrameLoaded, markFrameLoaded);
+              img.decode().then(
+                () => markPhotoSrcLoaded(src),
+                () => markPhotoSrcLoaded(src)
+              );
             } else {
-              markFrameLoaded();
+              markPhotoSrcLoaded(src);
             }
           } else {
             img.addEventListener("load", revealWhenDecoded, { once: true });
-            img.addEventListener("error", () => requestAnimationFrame(markFrameLoaded), {
-              once: true,
-            });
+            img.addEventListener(
+              "error",
+              () => {
+                img.dataset.photoError = "true";
+              },
+              { once: true }
+            );
           }
         });
       }
 
       window.ensurePhotographyImagesLoaded = function () {
+        allPhotographyTriggered = true;
         document
           .querySelectorAll("#photography-tab .photo-frame img")
           .forEach((img) => {
+            if ("fetchPriority" in img) {
+              img.fetchPriority = "auto";
+            }
             if (img.loading === "lazy") {
               img.loading = "eager";
+            }
+            if (img.dataset.photoError === "true") {
+              delete img.dataset.photoError;
+              boundPhotoImages.delete(img);
+              const retrySrc = img.getAttribute("src");
+              if (retrySrc) {
+                img.removeAttribute("src");
+                img.setAttribute("src", retrySrc);
+              }
             }
           });
         syncPhotoImageStates();
@@ -2036,10 +2149,20 @@
           photoGrid.querySelectorAll(".photo-frame")
         );
         const mobilePhotoQuery = window.matchMedia("(max-width: 700px)");
+        const tabletPhotoQuery = window.matchMedia("(max-width: 1080px)");
         const colFactors = [1, 1.15, 0.94, 1.08];
+        let activePhotoColCount = null;
+
+        function getPhotoColumnCount() {
+          if (mobilePhotoQuery.matches) return 2;
+          if (tabletPhotoQuery.matches) return 3;
+          return 4;
+        }
 
         function buildPhotographyColumns() {
-          const colCount = mobilePhotoQuery.matches ? 2 : 4;
+          const colCount = getPhotoColumnCount();
+          if (colCount === activePhotoColCount) return;
+          activePhotoColCount = colCount;
           const buckets = Array.from({ length: colCount }, () => []);
 
           originalFrames.forEach((frame, index) => {
@@ -2061,7 +2184,7 @@
 
             // Ensure each half is tall enough to fill the viewport on tall screens
             if (!reducedMotionQuery.matches) {
-              while (primaryGroup.children.length < 4 && frames.length > 0) {
+              while (primaryGroup.children.length < 5 && frames.length > 0) {
                 frames.forEach((frame) =>
                   primaryGroup.appendChild(frame.cloneNode(true))
                 );
@@ -2097,19 +2220,55 @@
 
         buildPhotographyColumns();
         mobilePhotoQuery.addEventListener("change", buildPhotographyColumns);
+        tabletPhotoQuery.addEventListener("change", buildPhotographyColumns);
 
-        // Quietly warm gallery photos right after initial hero settle
+        // Stage 1: Quietly preload only the first 4 unique photos after window load
+        const warmupPhotoSrcs = [];
+        for (const frame of originalFrames) {
+          const img = frame.querySelector("img");
+          const src = img?.getAttribute("src");
+          if (src && !warmupPhotoSrcs.includes(src)) {
+            warmupPhotoSrcs.push(src);
+            if (warmupPhotoSrcs.length >= 4) break;
+          }
+        }
+
+        const runBackgroundPhotoWarmup = () => {
+          if (allPhotographyTriggered) return;
+          const warmupSet = new Set(warmupPhotoSrcs);
+          document
+            .querySelectorAll("#photography-tab .photo-frame img")
+            .forEach((img) => {
+              const src = img.getAttribute("src");
+              if (src && warmupSet.has(src)) {
+                if ("fetchPriority" in img) {
+                  img.fetchPriority = "low";
+                }
+                if (img.loading === "lazy") {
+                  img.loading = "eager";
+                }
+              }
+            });
+          syncPhotoImageStates();
+        };
+
         const schedulePhotoWarmup = () => {
           setTimeout(() => {
-            window.ensurePhotographyImagesLoaded();
-          }, 350);
+            if (allPhotographyTriggered) return;
+            if (typeof window.requestIdleCallback === "function") {
+              window.requestIdleCallback(runBackgroundPhotoWarmup, {
+                timeout: 1500,
+              });
+            } else {
+              runBackgroundPhotoWarmup();
+            }
+          }, 600);
         };
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", schedulePhotoWarmup, {
-            once: true,
-          });
-        } else {
+
+        if (document.readyState === "complete") {
           schedulePhotoWarmup();
+        } else {
+          window.addEventListener("load", schedulePhotoWarmup, { once: true });
         }
       }
 
@@ -2136,13 +2295,22 @@
         photoGrid.addEventListener("click", function (e) {
           const clickedImg = e.target.closest(".photo-frame img");
           if (!clickedImg) return;
+          const frame = clickedImg.closest(".photo-frame");
+          if (
+            !frame ||
+            !frame.classList.contains("is-loaded") ||
+            !clickedImg.classList.contains("is-loaded") ||
+            !clickedImg.complete ||
+            clickedImg.naturalWidth === 0
+          ) {
+            return;
+          }
 
+          const captionEl = frame.querySelector("figcaption");
           openImageModal({
-            src: clickedImg.src,
+            src: clickedImg.currentSrc || clickedImg.src,
             alt: clickedImg.alt,
-            caption: clickedImg.nextElementSibling
-              ? clickedImg.nextElementSibling.textContent.trim()
-              : "",
+            caption: captionEl ? captionEl.textContent.trim() : "",
           });
         });
       }
@@ -2166,9 +2334,17 @@
       });
     </script>
     <script>
-      // ONLY run the custom cursor on desktop screens (wider than 768px)
-      if (window.matchMedia("(min-width: 768px)").matches) {
+      // ONLY run the custom cursor on desktop screens with fine pointer
+      (() => {
+        if (
+          !window.matchMedia(
+            "(min-width: 769px) and (hover: hover) and (pointer: fine)"
+          ).matches
+        ) {
+          return;
+        }
         const cursorCircle = document.querySelector(".cursor-circle");
+        if (!cursorCircle) return;
 
         let mouseX = 0,
           mouseY = 0;
@@ -2206,7 +2382,7 @@
             cursorCircle.classList.remove("hovered");
           }
         });
-      }
+      })();
     </script>
   </body>
 </html>

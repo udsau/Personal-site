@@ -232,6 +232,7 @@ nav a:hover::after, nav a:focus-visible::after {
   width: 100%;
   box-sizing: border-box;
   pointer-events: none;
+  touch-action: manipulation;
 }
 
 #constellation-studio {
@@ -1205,6 +1206,11 @@ body.is-orbit-dragging * {
    PHOTOGRAPHY SECTION & MODAL
    ========================================= */
 #photography {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 160px);
+  height: calc(100dvh - 160px);
+  min-height: 480px;
   padding-left: 32px;
   padding-right: 32px;
   box-sizing: border-box;
@@ -1219,11 +1225,9 @@ body.is-orbit-dragging * {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
+  flex: 1 1 auto;
+  min-height: 0;
   margin: 0 -8px;
-  height: calc(100vh - 235px);
-  height: calc(100dvh - 235px);
-  min-height: 440px;
-  max-height: 820px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     to bottom,
@@ -1309,22 +1313,14 @@ body.is-orbit-dragging * {
 .photo-frame {
   margin: 0;
   padding: 8px;
-  background-color: rgba(14, 18, 30, 0.72);
-  border: 1px solid rgba(52, 49, 63, 0.55);
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-  opacity: 0.4;
+  opacity: 1;
   transition:
-    opacity 0.45s ease,
-    background-color 0.45s ease,
     transform 0.25s ease,
     box-shadow 0.25s ease,
     border-color 0.25s ease;
-}
-
-.photo-frame.is-loaded {
-  background-color: var(--card-bg);
-  border-color: var(--card-border);
-  opacity: 1;
 }
 
 .photo-frame:hover {
@@ -1335,24 +1331,57 @@ body.is-orbit-dragging * {
     inset 0 0 8px rgba(142, 187, 255, 0.12);
 }
 
+.photo-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--card-border);
+  transition: background-color 0.4s ease;
+}
+
+.photo-media::before {
+  content: "loading";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: rgba(230, 225, 220, 0.72);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.photo-frame.is-loaded .photo-media {
+  background-color: transparent;
+}
+
+.photo-frame.is-loaded .photo-media::before {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .photo-frame img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
   background: transparent;
   opacity: 0;
   transform: scale(1.015);
   transition:
     opacity 0.5s ease,
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  cursor: pointer;
+  cursor: default;
 }
 
 .photo-frame img.is-loaded {
-  aspect-ratio: auto;
   opacity: 1;
   transform: scale(1);
+  cursor: pointer;
 }
 
 figcaption, .photo-frame figcaption, #modal-caption {
@@ -2121,6 +2150,19 @@ body:not(.on-home) .telescope-modal {
 /* =========================================
    MOBILE & ACCESSIBILITY OVERRIDES
    ========================================= */
+@media (max-width: 1080px) {
+  .photography-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .photo-group {
+    gap: 16px;
+    padding-bottom: 16px;
+  }
+  .photo-frame {
+    padding: 7px;
+  }
+}
+
 @media (max-width: 768px) {
   h1 { font-size: 2rem; }
   h2 { font-size: 1.5rem; }
@@ -2136,6 +2178,11 @@ body:not(.on-home) .telescope-modal {
   .top-navbar .planet-node-sun { width: 24px; height: 24px; }
 
   .subpage-view { padding-top: 36px; padding-bottom: 98px; }
+  #photography {
+    height: calc(100vh - 134px);
+    height: calc(100dvh - 134px);
+    min-height: 440px;
+  }
 
   #rocket-transit { width: 38px; height: 58px; }
   #hero, .hero { padding: 0 16px; }
@@ -2273,9 +2320,6 @@ body:not(.on-home) .telescope-modal {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px;
     margin: 0 -4px;
-    height: calc(100vh - 210px);
-    height: calc(100dvh - 210px);
-    min-height: 380px;
   }
   .photo-column {
     padding: 0 4px;
@@ -2355,10 +2399,12 @@ body:not(.on-home) .telescope-modal {
   .tab-section.rocket-in-right { animation: none; }
   #rocket-transit { display: none; }
   .scroll-reveal { opacity: 1; transform: none; transition: none; will-change: auto; }
-  .photography-grid { height: auto; max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  #photography { height: auto; min-height: 0; }
+  .photography-grid { flex: 0 0 auto; height: auto; max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .photo-column,
   .photo-column.dir-down { height: auto; overflow: visible; opacity: 1; transform: none; transition: none; will-change: auto; }
-  .photo-frame img { aspect-ratio: auto; opacity: 1; transform: none; transition: none; }
+  .photo-media, .photo-media::before { transition: none; }
+  .photo-frame img { transform: none; transition: none; }
   .photo-track { animation: none; will-change: auto; }
   .photo-group.is-clone { display: none; }
   .orbit-spinner, .planet-unspin { animation: none; }

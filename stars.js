@@ -5,12 +5,15 @@ const ctx = canvas?.getContext("2d");
 const heroTitleEl = document.querySelector("#hero .hero-title");
 
 if (canvas && ctx) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let stars = [];
   let canvasStars = [];
   let shootingStars = [];
   let stardust = [];
   let width = 0;
   let height = 0;
+  let lastWidth = 0;
+  let lastHeight = 0;
   let lastTime = 0;
   let animationId = null;
   let shootingStarTimer = null;
@@ -65,8 +68,6 @@ if (canvas && ctx) {
         : Math.PI / 4,
     });
   };
-
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // --- Predictable Randomizer ---
   let seed = 1;
@@ -137,8 +138,10 @@ if (canvas && ctx) {
   }
 
   function saveConstellationState() {
-    localStorage.setItem("userConstellationLines", JSON.stringify(userLines));
-    localStorage.setItem("userConstellationStars", JSON.stringify(customStars));
+    try {
+      localStorage.setItem("userConstellationLines", JSON.stringify(userLines));
+      localStorage.setItem("userConstellationStars", JSON.stringify(customStars));
+    } catch (_) {}
   }
 
   let selectedStar = null;
@@ -225,8 +228,10 @@ if (canvas && ctx) {
       defaultLines = [];
       customStars = [];
       undoStack = [];
-      localStorage.removeItem("userConstellationLines");
-      localStorage.removeItem("userConstellationStars");
+      try {
+        localStorage.removeItem("userConstellationLines");
+        localStorage.removeItem("userConstellationStars");
+      } catch (_) {}
       selectedStar = null;
       if (reducedMotion.matches) {
         drawStars(0);
@@ -437,9 +442,13 @@ if (canvas && ctx) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
     height = window.innerHeight;
+    lastWidth = width;
+    lastHeight = height;
 
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     createStars();
@@ -1193,7 +1202,16 @@ if (canvas && ctx) {
     }
   });
 
-  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("resize", () => {
+    if (
+      lastWidth > 0 &&
+      window.innerWidth === lastWidth &&
+      Math.abs(window.innerHeight - lastHeight) < 120
+    ) {
+      return;
+    }
+    resizeCanvas();
+  });
   reducedMotion.addEventListener("change", startAnimation);
 
   resizeCanvas();
@@ -1218,6 +1236,10 @@ if (contactForm) {
     const botField = document.getElementById("bot-field")?.value;
     if (botField && botField !== "") return;
 
+    const senderNameEl = document.getElementById("sender-name");
+    const senderMessageEl = document.getElementById("sender-message");
+    if (!senderNameEl || !senderMessageEl || !submitBtn) return;
+
     const currentTime = Date.now();
     const timeElapsed = currentTime - lastSubmissionTime;
 
@@ -1228,8 +1250,8 @@ if (contactForm) {
       return;
     }
 
-    const nameInput = document.getElementById("sender-name").value.trim();
-    const messageInput = document.getElementById("sender-message").value.trim();
+    const nameInput = senderNameEl.value.trim();
+    const messageInput = senderMessageEl.value.trim();
     if (messageInput === "") return;
 
     const finalName = nameInput === "" ? "Anonymous Visitor" : nameInput;
@@ -1238,7 +1260,7 @@ if (contactForm) {
     submitBtn.disabled = true;
 
     const payload = {
-      username: "Transmisson Bot",
+      username: "Transmission Bot",
       avatar_url: "https://i.imgur.com/4M34hi2.png",
       embeds: [
         {
